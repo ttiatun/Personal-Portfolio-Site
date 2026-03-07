@@ -11,6 +11,7 @@ import { useTheme } from "@/components/theme-provider";
 import logoPath from "@assets/tiatun-final-hand-light_1772874567927.png";
 import gblLogoPath from "@assets/GBL_Logo_Crop_2_1772885036876.png";
 import neLogoPath from "@assets/Favicon_1772885136769.png";
+import bkLogoPath from "@assets/BrandingKit_-_Black_Text_-_Edited_1772885189443.png";
 import AuroraCanvas from "@/components/aurora-canvas";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -89,7 +90,8 @@ const tools = [
     name: "BrandingKit.io",
     description: "A SaaS design and marketing platform that helps founders build professional brand identities in 12 guided steps.",
     link: "https://brandingkit.io",
-    icon: Palette,
+    icon: null,
+    logoSrc: bkLogoPath,
     status: "BUILDING" as const,
   },
   {
