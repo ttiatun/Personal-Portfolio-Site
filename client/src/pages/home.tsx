@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useAnimation } from "framer-motion";
-import { ChevronDown, ExternalLink, Wrench, BookOpen, Sparkles, Church, Plane, Sun, Moon, Globe, Rocket, Landmark, ArrowRight, Mail, ChevronDownIcon, Send } from "lucide-react";
+import { ChevronDown, ExternalLink, Wrench, BookOpen, Sparkles, Church, Plane, Sun, Moon, Globe, Rocket, Landmark, ArrowRight, ChevronDownIcon } from "lucide-react";
 import { SiGithub, SiX, SiLinkedin } from "react-icons/si";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
@@ -480,31 +480,6 @@ export default function Home() {
                 </motion.div>
               ))}
             </div>
-          </FadeInSection>
-        </div>
-      </section>
-
-      <section className="relative py-24 md:py-32 px-6 overflow-hidden" data-testid="cta-section">
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-[#0d0d14] to-[#0a0a0a]" />
-        <div className="relative z-10 max-w-3xl mx-auto text-center">
-          <FadeInSection>
-            <span className="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold mb-5 block" data-testid="cta-label">Let's Work Together</span>
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-normal text-white mb-6 tracking-tight leading-snug" data-testid="cta-title">
-              Ready to win your first government contract?
-            </h2>
-            <p className="text-white/50 text-base md:text-lg mb-10 max-w-xl mx-auto" data-testid="cta-subtitle">
-              Whether you're just starting out or looking to scale your contracting business, I'm here to help.
-            </p>
-          </FadeInSection>
-          <FadeInSection delay={0.15}>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold px-8 py-3.5 rounded-full transition-opacity duration-300 hover:opacity-90"
-              data-testid="button-cta-contact"
-            >
-              <Mail className="w-4 h-4" />
-              Get in Touch
-            </a>
           </FadeInSection>
         </div>
       </section>
