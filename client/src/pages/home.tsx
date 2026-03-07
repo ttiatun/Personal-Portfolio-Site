@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useAnimation } from "framer-motion";
-import { ChevronDown, ExternalLink, Wrench, BookOpen, Sparkles, Church, Plane, Sun, Moon, Globe, Rocket, Landmark, ArrowRight, ChevronDownIcon } from "lucide-react";
+import { ChevronDown, ExternalLink, Wrench, BookOpen, Sparkles, Church, Plane, Sun, Moon, Globe, Rocket, Landmark, ArrowRight, ChevronDownIcon, Heart } from "lucide-react";
 import { SiGithub, SiX, SiLinkedin } from "react-icons/si";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
@@ -569,8 +569,8 @@ export default function Home() {
         </div>
         <div className="border-t border-white/10 px-6 py-6">
           <div className="w-full flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-white/30 text-xs" data-testid="footer-copyright">
-              &copy; {new Date().getFullYear()} Watch Digital Media. Made with Love in Replit.
+            <p className="text-white/30 text-xs inline-flex items-center gap-1" data-testid="footer-copyright">
+              &copy; {new Date().getFullYear()} Watch Digital Media. Made with <Heart className="w-3 h-3 text-red-500 fill-red-500 inline" /> in <a href="https://replit.com/refer/watchdigital" target="_blank" rel="noopener noreferrer" className="underline transition-opacity duration-300 hover:opacity-70">Replit</a>.
             </p>
             <div className="flex items-center gap-5" data-testid="footer-social">
               <a href="#" className="text-white/30 transition-opacity duration-300 hover:opacity-70" data-testid="social-linkedin" aria-label="LinkedIn">
