@@ -9,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
 import logoPath from "@assets/tiatun-final-hand-light_1772874567927.png";
+import gblLogoPath from "@assets/GBL_Logo_Crop_2_1772885036876.png";
 import AuroraCanvas from "@/components/aurora-canvas";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -71,7 +72,8 @@ const tools = [
     name: "GovBidLab",
     description: "Helping tech startups break into federal sales, win SBIR grants, and build the infrastructure to become the next govtech unicorn.",
     link: "https://govbidlab.com",
-    icon: Landmark,
+    icon: null,
+    logoSrc: gblLogoPath,
     status: "LIVE" as const,
   },
   {
@@ -377,8 +379,12 @@ export default function Home() {
                     data-testid={`tool-card-${index}`}
                   >
                     <div className="flex items-start justify-between mb-6">
-                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                        <IconComponent className="w-5 h-5 text-primary" />
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center overflow-hidden">
+                        {tool.logoSrc ? (
+                          <img src={tool.logoSrc} alt={tool.name} className="w-8 h-8 object-contain" />
+                        ) : IconComponent ? (
+                          <IconComponent className="w-5 h-5 text-primary" />
+                        ) : null}
                       </div>
                       <ExternalLink className="w-4 h-4 text-muted-foreground/40 group-hover:text-muted-foreground transition-colors duration-300 mt-1" />
                     </div>
