@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { motion, useInView, useAnimation } from "framer-motion";
-import { ChevronDown, ExternalLink, Wrench, Gift, BookOpen, Sparkles, Briefcase, Church, Gamepad2, Plane, Sun, Moon } from "lucide-react";
+import { ChevronDown, ExternalLink, Wrench, Gift, BookOpen, Sparkles, Briefcase, Church, Gamepad2, Plane, Sun, Moon, Globe, Rocket, Landmark } from "lucide-react";
 import { SiGithub, SiX, SiLinkedin } from "react-icons/si";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -266,41 +266,52 @@ export default function Home() {
           <FadeInSection delay={0.15}>
             <div className="border-l-2 border-primary/30 pl-6 md:pl-8 mb-12" data-testid="about-quote">
               <p className="font-serif text-lg md:text-xl italic text-muted-foreground leading-relaxed">
-                "I believe in building things that matter — whether it's helping small businesses win contracts, crafting digital tools, investing in the next generation, or capturing the world from a drone's perspective."
+                "Let me be straight with you: I didn't grow up with a blueprint for success. I was born in exile in the Ivory Coast during the Liberian Civil War. My parents were refugees. My dad — a Ph.D. and demographer — started a school for refugee children in a country where he didn't even speak the language. That's the DNA I come from."
+              </p>
+            </div>
+          </FadeInSection>
+
+          <FadeInSection delay={0.2}>
+            <div className="mb-12" data-testid="about-origin">
+              <p className="text-muted-foreground leading-relaxed mb-4" data-testid="about-origin-text-1">
+                When we moved back to Liberia, another civil war broke out. I was old enough to remember it. I remember 50 people taking shelter in our home, escaping the violence outside. I remember seeing things a child should never see. And then we came to America — starting over with nothing but grit, faith, and the mindset that nobody was going to hand us anything.
+              </p>
+              <p className="text-foreground font-semibold text-lg" data-testid="about-origin-text-2">
+                That background didn't break me. It built me.
               </p>
             </div>
           </FadeInSection>
 
           <div className="space-y-8">
-            <FadeInSection delay={0.2}>
-              <div className="flex items-start gap-4" data-testid="about-govcon">
+            <FadeInSection delay={0.25}>
+              <div className="flex items-start gap-4" data-testid="about-entrepreneur">
                 <div className="flex-shrink-0 w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center mt-1">
-                  <Briefcase className="w-5 h-5 text-primary" />
+                  <Rocket className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg mb-1" data-testid="about-govcon-title">Government Contract Advisor</h3>
-                  <p className="text-muted-foreground leading-relaxed" data-testid="about-govcon-text">
-                    I help small businesses navigate the complex world of federal procurement. From SAM.gov registration to proposal writing, I guide entrepreneurs toward their first — and next — government contract win.
+                  <h3 className="font-semibold text-lg mb-1" data-testid="about-entrepreneur-title">Tech Entrepreneur</h3>
+                  <p className="text-muted-foreground leading-relaxed" data-testid="about-entrepreneur-text">
+                    My first company, Adza.io, was a digital ad server platform I launched in 2014. I sold it a year later. Since then, I've been in the business of building — buying and selling online businesses on Flippa, launching products, and chasing the next big idea. In 2023, I acquired an app called Insight Bible for $4,600, built a custom AI language model called Pastor AI on top of it, and hit 2,500 organic downloads within months. I didn't have investors. I funded it myself. That's how I move.
                   </p>
                 </div>
               </div>
             </FadeInSection>
 
             <FadeInSection delay={0.3}>
-              <div className="flex items-start gap-4" data-testid="about-indie">
+              <div className="flex items-start gap-4" data-testid="about-govcon">
                 <div className="flex-shrink-0 w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center mt-1">
-                  <Sparkles className="w-5 h-5 text-primary" />
+                  <Landmark className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg mb-1" data-testid="about-indie-title">Indie Hacker</h3>
-                  <p className="text-muted-foreground leading-relaxed" data-testid="about-indie-text">
-                    I build software tools and digital products as a solo entrepreneur. My focus is on creating practical solutions that solve real problems for real people — especially in the government contracting space.
+                  <h3 className="font-semibold text-lg mb-1" data-testid="about-govcon-title">Government Contract Advisor</h3>
+                  <p className="text-muted-foreground leading-relaxed" data-testid="about-govcon-text">
+                    The U.S. federal government spends over $773 billion a year on goods and services — and most small businesses have no idea how to get a piece of it. I built GovBidLab to change that. I'm a certified government contracting advisor trained by former procurement officer Lt. Col. Richard C. Howard (ret.), and I help small businesses build a clear, repeatable plan to win federal contracts — before the RFP ever drops. We've helped 30+ clients and the list is growing.
                   </p>
                 </div>
               </div>
             </FadeInSection>
 
-            <FadeInSection delay={0.4}>
+            <FadeInSection delay={0.35}>
               <div className="flex items-start gap-4" data-testid="about-church">
                 <div className="flex-shrink-0 w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center mt-1">
                   <Church className="w-5 h-5 text-primary" />
@@ -308,13 +319,13 @@ export default function Home() {
                 <div>
                   <h3 className="font-semibold text-lg mb-1" data-testid="about-church-title">Church Youth Leader</h3>
                   <p className="text-muted-foreground leading-relaxed" data-testid="about-church-text">
-                    Outside of business, I invest my time in mentoring young people. As a church youth leader, I help teenagers develop confidence, leadership skills, and a strong moral foundation for their futures.
+                    For over 15 years, I've been deeply involved in ministry — as a youth leader, church administrator, worship coordinator, and IT specialist. I have connections with church communities across the U.S., West Africa, and the Caribbean. Pouring into young people is one of the most important things I do. It keeps me grounded. It reminds me that the hustle isn't just about money — it's about legacy.
                   </p>
                 </div>
               </div>
             </FadeInSection>
 
-            <FadeInSection delay={0.5}>
+            <FadeInSection delay={0.4}>
               <div className="flex items-start gap-4" data-testid="about-fpv">
                 <div className="flex-shrink-0 w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center mt-1">
                   <Plane className="w-5 h-5 text-primary" />
@@ -322,12 +333,50 @@ export default function Home() {
                 <div>
                   <h3 className="font-semibold text-lg mb-1" data-testid="about-fpv-title">FPV Drone Pilot</h3>
                   <p className="text-muted-foreground leading-relaxed" data-testid="about-fpv-text">
-                    When I need to clear my head, I take to the skies. FPV drone flying is my creative outlet — a thrilling blend of technology, skill, and artistic expression. There's nothing quite like seeing the world from a new perspective.
+                    When I need to clear my head, I strap on a pair of goggles and fly. First-person view drone racing is part hobby, part obsession — there's nothing quite like the rush of flying at 80mph from a first-person perspective. It's the closest thing to being a superhero that exists right now. And honestly, it's a great reminder that the best things in life require skill, practice, and a little bit of fearlessness.
                   </p>
                 </div>
               </div>
             </FadeInSection>
           </div>
+
+          <FadeInSection delay={0.45}>
+            <div className="mt-16 pt-12 border-t border-border/50" data-testid="about-cta">
+              <h3 className="font-serif text-xl md:text-2xl font-semibold mb-3" data-testid="about-why-title">So why follow me?</h3>
+              <p className="text-muted-foreground leading-relaxed mb-4" data-testid="about-why-text">
+                Because I'm not here to pretend I have it all figured out. I'm on the journey — building businesses, helping others win, serving my community, and working toward something bigger than myself. If you've got a hustler's mentality, a hard-work ethic, and a vision that people around you don't quite understand yet — you're in the right place.
+              </p>
+              <p className="text-muted-foreground leading-relaxed mb-4" data-testid="about-billionaire-text">
+                The billionaire club isn't a destination. It's a standard of thinking. And I'm inviting you to think that way with me.
+              </p>
+              <p className="text-foreground font-semibold text-lg" data-testid="about-welcome-text">
+                Welcome to tiatun.com. Let's build.
+              </p>
+            </div>
+          </FadeInSection>
+
+          <FadeInSection delay={0.5}>
+            <div className="mt-10 flex flex-wrap gap-3" data-testid="identity-tags">
+              <Badge variant="secondary" className="px-4 py-2 text-sm font-normal flex items-center gap-2" data-testid="tag-govcon">
+                <Landmark className="w-3.5 h-3.5" /> Gov Contract Advisor
+              </Badge>
+              <Badge variant="secondary" className="px-4 py-2 text-sm font-normal flex items-center gap-2" data-testid="tag-indie">
+                <Sparkles className="w-3.5 h-3.5" /> Indie Hacker
+              </Badge>
+              <Badge variant="secondary" className="px-4 py-2 text-sm font-normal flex items-center gap-2" data-testid="tag-youth">
+                <Church className="w-3.5 h-3.5" /> Youth Leader
+              </Badge>
+              <Badge variant="secondary" className="px-4 py-2 text-sm font-normal flex items-center gap-2" data-testid="tag-fpv">
+                <Plane className="w-3.5 h-3.5" /> FPV Pilot
+              </Badge>
+              <Badge variant="secondary" className="px-4 py-2 text-sm font-normal flex items-center gap-2" data-testid="tag-liberian">
+                <Globe className="w-3.5 h-3.5" /> Liberian-American
+              </Badge>
+              <Badge variant="secondary" className="px-4 py-2 text-sm font-normal flex items-center gap-2" data-testid="tag-entrepreneur">
+                <Rocket className="w-3.5 h-3.5" /> Serial Entrepreneur
+              </Badge>
+            </div>
+          </FadeInSection>
         </div>
       </section>
 
