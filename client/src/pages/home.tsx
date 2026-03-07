@@ -567,6 +567,24 @@ export default function Home() {
             </FadeInSection>
           </div>
         </div>
+        <div className="border-t border-white/10 px-6 py-6">
+          <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p className="text-white/30 text-xs" data-testid="footer-copyright">
+              &copy; {new Date().getFullYear()} Watch Digital Media. Made with Love in Replit.
+            </p>
+            <div className="flex items-center gap-5" data-testid="footer-social">
+              <a href="#" className="text-white/30 transition-opacity duration-300 hover:opacity-70" data-testid="social-linkedin" aria-label="LinkedIn">
+                <SiLinkedin className="w-4 h-4" />
+              </a>
+              <a href="#" className="text-white/30 transition-opacity duration-300 hover:opacity-70" data-testid="social-x" aria-label="X">
+                <SiX className="w-4 h-4" />
+              </a>
+              <a href="#" className="text-white/30 transition-opacity duration-300 hover:opacity-70" data-testid="social-github" aria-label="GitHub">
+                <SiGithub className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </div>
       </footer>
     </div>
   );
