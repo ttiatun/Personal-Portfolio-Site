@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import { motion, useInView, useAnimation } from "framer-motion";
-import { ChevronDown, ExternalLink, Wrench, Gift, BookOpen, Sparkles, Briefcase, Church, Gamepad2, Plane, Sun, Moon, Globe, Rocket, Landmark, ArrowRight } from "lucide-react";
+import { ChevronDown, ExternalLink, Wrench, BookOpen, Sparkles, Church, Plane, Sun, Moon, Globe, Rocket, Landmark, ArrowRight } from "lucide-react";
 import { SiGithub, SiX, SiLinkedin } from "react-icons/si";
-import { Badge } from "@/components/ui/badge";
+
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
 import logoPath from "@assets/tiatun-final-hand-light_1772874567927.png";
@@ -35,32 +35,6 @@ function FadeInSection({ children, className = "", delay = 0 }: { children: Reac
   );
 }
 
-function SlideInSection({ children, className = "", direction = "left", delay = 0 }: { children: React.ReactNode; className?: string; direction?: "left" | "right"; delay?: number }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-  const controls = useAnimation();
-
-  useEffect(() => {
-    if (isInView) {
-      controls.start("visible");
-    }
-  }, [isInView, controls]);
-
-  return (
-    <motion.div
-      ref={ref}
-      animate={controls}
-      initial="hidden"
-      variants={{
-        hidden: { opacity: 0, x: direction === "left" ? -60 : 60 },
-        visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1], delay } },
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 function ScaleInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef(null);
@@ -91,40 +65,52 @@ function ScaleInSection({ children, className = "", delay = 0 }: { children: Rea
 
 const tools = [
   {
-    name: "GovCon Navigator",
-    description: "A comprehensive tool to help small businesses find and win government contracts. Search, filter, and track opportunities across federal agencies.",
+    name: "GovBidLab",
+    description: "An all-in-one platform to help small businesses find, track, and win government contracts — with SAM.gov sync, bid alerts, and proposal templates.",
     link: "#",
-    tags: ["SaaS", "Government"],
+    icon: Landmark,
+    status: "LIVE" as const,
   },
   {
-    name: "Proposal Builder",
-    description: "AI-powered proposal writing assistant designed specifically for government contract responses. Generate compliant, compelling proposals in hours, not weeks.",
+    name: "ContractIQ",
+    description: "AI-powered contract analysis that reviews government solicitations and highlights key requirements, deadlines, and compliance checkpoints.",
     link: "#",
-    tags: ["AI", "Writing"],
+    icon: Sparkles,
+    status: "BUILDING" as const,
   },
   {
-    name: "SAM.gov Tracker",
-    description: "Real-time monitoring and alerts for System for Award Management registrations. Stay on top of certifications and renewals.",
+    name: "ProposalForge",
+    description: "A structured proposal builder tailored for federal contracting — from capability statements to full technical volumes.",
     link: "#",
-    tags: ["Monitoring", "Compliance"],
+    icon: BookOpen,
+    status: "BUILDING" as const,
   },
 ];
 
 const freeTools = [
   {
-    name: "Contract Readiness Checklist",
-    description: "A free comprehensive checklist to assess if your business is ready to pursue government contracts.",
+    name: "SAM.gov Search Guide",
+    description: "A step-by-step walkthrough for navigating the System for Award Management and finding relevant contract opportunities.",
     link: "#",
-  },
-  {
-    name: "NAICS Code Finder",
-    description: "Quickly find the right NAICS codes for your business. Essential for government contracting.",
-    link: "#",
+    icon: Globe,
   },
   {
     name: "Capability Statement Template",
-    description: "A professionally designed capability statement template that you can customize for your business.",
+    description: "A professionally designed capability statement template you can customize and submit with your next government bid.",
     link: "#",
+    icon: BookOpen,
+  },
+  {
+    name: "NAICS Code Finder",
+    description: "Quickly identify the right NAICS codes for your business — essential for getting matched with the right contracts.",
+    link: "#",
+    icon: Wrench,
+  },
+  {
+    name: "Contract Readiness Checklist",
+    description: "Assess whether your business is truly ready to pursue federal contracts with this comprehensive self-evaluation.",
+    link: "#",
+    icon: Rocket,
   },
 ];
 
@@ -256,173 +242,98 @@ export default function Home() {
       <section id="about" className="py-24 md:py-32 px-6" data-testid="about-section">
         <div className="max-w-3xl mx-auto">
           <FadeInSection>
-            <h2 className="font-serif text-3xl md:text-5xl font-bold mb-12 tracking-tight" data-testid="about-title">
-              About <em className="font-normal text-primary">Me</em>
+            <span className="text-xs uppercase tracking-[0.25em] text-primary font-semibold mb-5 block" data-testid="about-label">About Me</span>
+            <h2 className="font-serif text-3xl md:text-4xl font-normal mb-10 tracking-tight leading-snug" data-testid="about-title">
+              A few hats I wear.
             </h2>
           </FadeInSection>
 
-          <FadeInSection delay={0.15}>
-            <div className="border-l-2 border-primary/30 pl-6 md:pl-8 mb-12" data-testid="about-quote">
-              <p className="font-serif text-lg md:text-xl italic text-muted-foreground leading-relaxed">
-                "Let me be straight with you: I didn't grow up with a blueprint for success. I was born in exile in the Ivory Coast during the Liberian Civil War. My parents were refugees. My dad — a Ph.D. and demographer — started a school for refugee children in a country where he didn't even speak the language. That's the DNA I come from."
+          <div className="space-y-6">
+            <FadeInSection delay={0.1}>
+              <p className="text-base md:text-lg leading-relaxed text-muted-foreground" data-testid="about-govcon-text">
+                Hey — glad you're here. I'm a <strong className="text-foreground font-semibold">government contract advisor</strong> who helps small businesses navigate the complex world of federal procurement. I've spent years learning the ins and outs of SAM.gov, NAICS codes, capability statements, and proposal writing — and now I help others shortcut that learning curve.
               </p>
-            </div>
-          </FadeInSection>
+            </FadeInSection>
 
-          <FadeInSection delay={0.2}>
-            <div className="mb-12" data-testid="about-origin">
-              <p className="text-muted-foreground leading-relaxed mb-4" data-testid="about-origin-text-1">
-                When we moved back to Liberia, another civil war broke out. I was old enough to remember it. I remember 50 people taking shelter in our home, escaping the violence outside. I remember seeing things a child should never see. And then we came to America — starting over with nothing but grit, faith, and the mindset that nobody was going to hand us anything.
+            <FadeInSection delay={0.15}>
+              <p className="text-base md:text-lg leading-relaxed text-muted-foreground" data-testid="about-indie-text">
+                Outside of contracting, I'm an <strong className="text-foreground font-semibold">indie hacker</strong> — I build tools and products that solve real problems, mostly in the govtech and small business space. I believe the best way to learn is to ship.
               </p>
-              <p className="text-foreground font-semibold text-lg" data-testid="about-origin-text-2">
-                That background didn't break me. It built me.
-              </p>
-            </div>
-          </FadeInSection>
+            </FadeInSection>
 
-          <div className="space-y-8">
+            <FadeInSection delay={0.2}>
+              <p className="text-base md:text-lg leading-relaxed text-muted-foreground" data-testid="about-church-text">
+                On Sundays (and most weeknights), you'll find me serving as a <strong className="text-foreground font-semibold">church youth leader</strong>. Pouring into the next generation is one of the most meaningful things I do. It keeps me grounded and reminds me why I build.
+              </p>
+            </FadeInSection>
+
             <FadeInSection delay={0.25}>
-              <div className="flex items-start gap-4" data-testid="about-entrepreneur">
-                <div className="flex-shrink-0 w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center mt-1">
-                  <Rocket className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg mb-1" data-testid="about-entrepreneur-title">Tech Entrepreneur</h3>
-                  <p className="text-muted-foreground leading-relaxed" data-testid="about-entrepreneur-text">
-                    My first company, Adza.io, was a digital ad server platform I launched in 2014. I sold it a year later. Since then, I've been in the business of building — buying and selling online businesses on Flippa, launching products, and chasing the next big idea. In 2023, I acquired an app called Insight Bible for $4,600, built a custom AI language model called Pastor AI on top of it, and hit 2,500 organic downloads within months. I didn't have investors. I funded it myself. That's how I move.
-                  </p>
-                </div>
-              </div>
-            </FadeInSection>
-
-            <FadeInSection delay={0.3}>
-              <div className="flex items-start gap-4" data-testid="about-govcon">
-                <div className="flex-shrink-0 w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center mt-1">
-                  <Landmark className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg mb-1" data-testid="about-govcon-title">Government Contract Advisor</h3>
-                  <p className="text-muted-foreground leading-relaxed" data-testid="about-govcon-text">
-                    The U.S. federal government spends over $773 billion a year on goods and services — and most small businesses have no idea how to get a piece of it. I built GovBidLab to change that. I'm a certified government contracting advisor trained by former procurement officer Lt. Col. Richard C. Howard (ret.), and I help small businesses build a clear, repeatable plan to win federal contracts — before the RFP ever drops. We've helped 30+ clients and the list is growing.
-                  </p>
-                </div>
-              </div>
-            </FadeInSection>
-
-            <FadeInSection delay={0.35}>
-              <div className="flex items-start gap-4" data-testid="about-church">
-                <div className="flex-shrink-0 w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center mt-1">
-                  <Church className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg mb-1" data-testid="about-church-title">Church Youth Leader</h3>
-                  <p className="text-muted-foreground leading-relaxed" data-testid="about-church-text">
-                    For over 15 years, I've been deeply involved in ministry — as a youth leader, church administrator, worship coordinator, and IT specialist. I have connections with church communities across the U.S., West Africa, and the Caribbean. Pouring into young people is one of the most important things I do. It keeps me grounded. It reminds me that the hustle isn't just about money — it's about legacy.
-                  </p>
-                </div>
-              </div>
-            </FadeInSection>
-
-            <FadeInSection delay={0.4}>
-              <div className="flex items-start gap-4" data-testid="about-fpv">
-                <div className="flex-shrink-0 w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center mt-1">
-                  <Plane className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg mb-1" data-testid="about-fpv-title">FPV Drone Pilot</h3>
-                  <p className="text-muted-foreground leading-relaxed" data-testid="about-fpv-text">
-                    When I need to clear my head, I strap on a pair of goggles and fly. First-person view drone racing is part hobby, part obsession — there's nothing quite like the rush of flying at 80mph from a first-person perspective. It's the closest thing to being a superhero that exists right now. And honestly, it's a great reminder that the best things in life require skill, practice, and a little bit of fearlessness.
-                  </p>
-                </div>
-              </div>
+              <p className="text-base md:text-lg leading-relaxed text-muted-foreground" data-testid="about-fpv-text">
+                And when I need to clear my head? I grab my FPV drone and go flying. Being an <strong className="text-primary font-semibold">FPV drone pilot</strong> is part hobby, part obsession — there's nothing quite like the rush of first-person flight at 80mph.
+              </p>
             </FadeInSection>
           </div>
 
-          <FadeInSection delay={0.45}>
-            <div className="mt-16 pt-12 border-t border-border/50" data-testid="about-cta">
-              <h3 className="font-serif text-xl md:text-2xl font-semibold mb-3" data-testid="about-why-title">So why follow me?</h3>
-              <p className="text-muted-foreground leading-relaxed mb-4" data-testid="about-why-text">
-                Because I'm not here to pretend I have it all figured out. I'm on the journey — building businesses, helping others win, serving my community, and working toward something bigger than myself. If you've got a hustler's mentality, a hard-work ethic, and a vision that people around you don't quite understand yet — you're in the right place.
-              </p>
-              <p className="text-muted-foreground leading-relaxed mb-4" data-testid="about-billionaire-text">
-                The billionaire club isn't a destination. It's a standard of thinking. And I'm inviting you to think that way with me.
-              </p>
-              <p className="text-foreground font-semibold text-lg" data-testid="about-welcome-text">
-                Welcome to tiatun.com. Let's build.
-              </p>
-            </div>
-          </FadeInSection>
-
-          <FadeInSection delay={0.5}>
+          <FadeInSection delay={0.3}>
             <div className="mt-10 flex flex-wrap gap-3" data-testid="identity-tags">
-              <Badge variant="secondary" className="px-4 py-2 text-sm font-normal flex items-center gap-2" data-testid="tag-govcon">
-                <Landmark className="w-3.5 h-3.5" /> Gov Contract Advisor
-              </Badge>
-              <Badge variant="secondary" className="px-4 py-2 text-sm font-normal flex items-center gap-2" data-testid="tag-indie">
-                <Sparkles className="w-3.5 h-3.5" /> Indie Hacker
-              </Badge>
-              <Badge variant="secondary" className="px-4 py-2 text-sm font-normal flex items-center gap-2" data-testid="tag-youth">
-                <Church className="w-3.5 h-3.5" /> Youth Leader
-              </Badge>
-              <Badge variant="secondary" className="px-4 py-2 text-sm font-normal flex items-center gap-2" data-testid="tag-fpv">
-                <Plane className="w-3.5 h-3.5" /> FPV Pilot
-              </Badge>
-              <Badge variant="secondary" className="px-4 py-2 text-sm font-normal flex items-center gap-2" data-testid="tag-liberian">
-                <Globe className="w-3.5 h-3.5" /> Liberian-American
-              </Badge>
-              <Badge variant="secondary" className="px-4 py-2 text-sm font-normal flex items-center gap-2" data-testid="tag-entrepreneur">
-                <Rocket className="w-3.5 h-3.5" /> Serial Entrepreneur
-              </Badge>
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border/60 text-sm text-muted-foreground" data-testid="tag-govcon">
+                <Landmark className="w-3.5 h-3.5 text-primary/70" /> Gov Contract Advisor
+              </span>
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border/60 text-sm text-muted-foreground" data-testid="tag-indie">
+                <Sparkles className="w-3.5 h-3.5 text-primary/70" /> Indie Hacker
+              </span>
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border/60 text-sm text-muted-foreground" data-testid="tag-youth">
+                <Church className="w-3.5 h-3.5 text-primary/70" /> Youth Leader
+              </span>
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border/60 text-sm text-muted-foreground" data-testid="tag-fpv">
+                <Plane className="w-3.5 h-3.5 text-primary/70" /> FPV Pilot
+              </span>
             </div>
           </FadeInSection>
         </div>
       </section>
 
-      <section className="relative py-24 md:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-primary/5 to-background" />
-        <div className="relative z-10 px-6" id="tools" data-testid="tools-section">
-          <div className="max-w-5xl mx-auto">
-            <FadeInSection>
-              <div className="flex items-center gap-3 mb-4">
-                <Wrench className="w-5 h-5 text-primary" />
-                <span className="text-sm uppercase tracking-[0.2em] text-primary font-medium" data-testid="tools-label">What I'm Building</span>
-              </div>
-              <h2 className="font-serif text-3xl md:text-5xl font-bold mb-4 tracking-tight" data-testid="tools-title">
-                My <em className="font-normal text-primary">Tools</em>
-              </h2>
-              <p className="text-muted-foreground text-lg mb-16 max-w-2xl" data-testid="tools-description">
-                Products I'm actively building to help entrepreneurs and small businesses succeed in government contracting.
-              </p>
-            </FadeInSection>
+      <section className="py-24 md:py-32 px-6" id="tools" data-testid="tools-section">
+        <div className="max-w-5xl mx-auto">
+          <FadeInSection>
+            <span className="text-xs uppercase tracking-[0.25em] text-primary font-semibold mb-5 block" data-testid="tools-label">My Tools</span>
+            <h2 className="font-serif text-3xl md:text-4xl font-normal mb-16 tracking-tight leading-snug" data-testid="tools-title">
+              What I'm building.
+            </h2>
+          </FadeInSection>
 
-            <div className="grid md:grid-cols-3 gap-6">
-              {tools.map((tool, index) => (
-                <ScaleInSection key={tool.name} delay={index * 0.12}>
+          <div className="grid md:grid-cols-3 gap-6">
+            {tools.map((tool, index) => {
+              const IconComponent = tool.icon;
+              return (
+                <ScaleInSection key={tool.name} delay={index * 0.1}>
                   <a
                     href={tool.link}
-                    className="group block glass-card rounded-md p-6 transition-opacity duration-300 hover-elevate"
+                    className="group block rounded-xl border border-border/40 bg-card/50 dark:bg-card/30 p-6 transition-opacity duration-300 hover-elevate h-full"
                     data-testid={`tool-card-${index}`}
                   >
-                    <div className="flex items-start justify-between gap-2 mb-4">
-                      <h3 className="font-semibold text-lg" data-testid={`tool-name-${index}`}>
-                        {tool.name}
-                      </h3>
-                      <ExternalLink className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex-shrink-0 mt-1" />
+                    <div className="flex items-start justify-between mb-8">
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                        <IconComponent className="w-5 h-5 text-primary" />
+                      </div>
+                      <ExternalLink className="w-4 h-4 text-muted-foreground/40 group-hover:text-muted-foreground transition-colors duration-300 mt-1" />
                     </div>
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-5" data-testid={`tool-description-${index}`}>
+                    <h3 className="font-bold text-lg mb-3" data-testid={`tool-name-${index}`}>
+                      {tool.name}
+                    </h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed mb-6" data-testid={`tool-description-${index}`}>
                       {tool.description}
                     </p>
-                    <div className="flex flex-wrap gap-2">
-                      {tool.tags.map((tag) => (
-                        <Badge key={tag} variant="secondary" className="text-xs font-normal" data-testid={`tool-tag-${tag.toLowerCase()}`}>
-                          {tag}
-                        </Badge>
-                      ))}
+                    <div className="mt-auto">
+                      <span className={`inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider ${tool.status === "LIVE" ? "text-emerald-500" : "text-amber-500"}`} data-testid={`tool-status-${index}`}>
+                        <span className={`w-1.5 h-1.5 rounded-full ${tool.status === "LIVE" ? "bg-emerald-500" : "bg-amber-500"}`} />
+                        {tool.status}
+                      </span>
                     </div>
                   </a>
                 </ScaleInSection>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -430,90 +341,79 @@ export default function Home() {
       <section id="free-tools" className="py-24 md:py-32 px-6" data-testid="free-tools-section">
         <div className="max-w-5xl mx-auto">
           <FadeInSection>
-            <div className="flex items-center gap-3 mb-4">
-              <Gift className="w-5 h-5 text-primary" />
-              <span className="text-sm uppercase tracking-[0.2em] text-primary font-medium" data-testid="free-tools-label">Completely Free</span>
-            </div>
-            <h2 className="font-serif text-3xl md:text-5xl font-bold mb-4 tracking-tight" data-testid="free-tools-title">
-              Free <em className="font-normal text-primary">Resources</em>
+            <span className="text-xs uppercase tracking-[0.25em] text-primary font-semibold mb-5 block" data-testid="free-tools-label">Free Tools</span>
+            <h2 className="font-serif text-3xl md:text-4xl font-normal mb-16 tracking-tight leading-snug" data-testid="free-tools-title">
+              Free resources for you.
             </h2>
-            <p className="text-muted-foreground text-lg mb-16 max-w-2xl" data-testid="free-tools-description">
-              Tools and templates I've created to help you get started — no strings attached.
-            </p>
           </FadeInSection>
 
-          <div className="space-y-4">
-            {freeTools.map((tool, index) => (
-              <SlideInSection key={tool.name} direction={index % 2 === 0 ? "left" : "right"} delay={index * 0.1}>
-                <a
-                  href={tool.link}
-                  className="group flex items-center justify-between gap-6 glass-card rounded-md p-6 transition-opacity duration-300 hover-elevate"
-                  data-testid={`free-tool-${index}`}
-                >
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold text-lg mb-1" data-testid={`free-tool-name-${index}`}>
-                      {tool.name}
-                    </h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed" data-testid={`free-tool-description-${index}`}>
-                      {tool.description}
-                    </p>
-                  </div>
-                  <div className="flex-shrink-0">
-                    <Badge variant="outline" className="text-xs" data-testid={`free-tool-badge-${index}`}>
-                      Free
-                    </Badge>
-                  </div>
-                </a>
-              </SlideInSection>
-            ))}
+          <div className="grid md:grid-cols-2 gap-5">
+            {freeTools.map((tool, index) => {
+              const IconComponent = tool.icon;
+              return (
+                <ScaleInSection key={tool.name} delay={index * 0.08}>
+                  <a
+                    href={tool.link}
+                    className="group flex items-start gap-4 rounded-xl border border-border/40 bg-card/50 dark:bg-card/30 p-5 transition-opacity duration-300 hover-elevate"
+                    data-testid={`free-tool-${index}`}
+                  >
+                    <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mt-0.5">
+                      <IconComponent className="w-4 h-4 text-primary" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2.5 mb-1.5">
+                        <h3 className="font-semibold text-sm" data-testid={`free-tool-name-${index}`}>
+                          {tool.name}
+                        </h3>
+                        <span className="inline-flex px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-500" data-testid={`free-tool-badge-${index}`}>
+                          Free
+                        </span>
+                      </div>
+                      <p className="text-muted-foreground text-sm leading-relaxed" data-testid={`free-tool-description-${index}`}>
+                        {tool.description}
+                      </p>
+                    </div>
+                  </a>
+                </ScaleInSection>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <section className="relative py-24 md:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-primary/5 to-background" />
-        <div className="relative z-10 px-6" id="books" data-testid="books-section">
-          <div className="max-w-5xl mx-auto">
-            <FadeInSection>
-              <div className="flex items-center gap-3 mb-4">
-                <BookOpen className="w-5 h-5 text-primary" />
-                <span className="text-sm uppercase tracking-[0.2em] text-primary font-medium" data-testid="books-label">Knowledge Base</span>
-              </div>
-              <h2 className="font-serif text-3xl md:text-5xl font-bold mb-4 tracking-tight" data-testid="books-title">
-                Books & <em className="font-normal text-primary">Resources</em>
-              </h2>
-              <p className="text-muted-foreground text-lg mb-16 max-w-2xl" data-testid="books-description">
-                Guides, books, and curated resources to accelerate your journey.
-              </p>
-            </FadeInSection>
+      <section className="py-24 md:py-32 px-6" id="books" data-testid="books-section">
+        <div className="max-w-5xl mx-auto">
+          <FadeInSection>
+            <span className="text-xs uppercase tracking-[0.25em] text-primary font-semibold mb-5 block" data-testid="books-label">Knowledge Base</span>
+            <h2 className="font-serif text-3xl md:text-4xl font-normal mb-16 tracking-tight leading-snug" data-testid="books-title">
+              Books & resources.
+            </h2>
+          </FadeInSection>
 
-            <div className="grid md:grid-cols-3 gap-6">
-              {books.map((book, index) => (
-                <ScaleInSection key={book.title} delay={index * 0.12}>
-                  <a
-                    href={book.link}
-                    className="group block glass-card rounded-md p-6 transition-opacity duration-300 hover-elevate"
-                    data-testid={`book-card-${index}`}
-                  >
-                    <div className="mb-4">
-                      <Badge variant="secondary" className="text-xs font-normal mb-3" data-testid={`book-type-${index}`}>
-                        {book.type}
-                      </Badge>
-                      <h3 className="font-serif font-semibold text-xl" data-testid={`book-title-${index}`}>
-                        {book.title}
-                      </h3>
-                    </div>
-                    <p className="text-muted-foreground text-sm leading-relaxed" data-testid={`book-description-${index}`}>
-                      {book.description}
-                    </p>
-                    <div className="mt-5 flex items-center gap-2 text-primary text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-testid={`book-link-${index}`}>
-                      <span>Learn more</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </div>
-                  </a>
-                </ScaleInSection>
-              ))}
-            </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {books.map((book, index) => (
+              <ScaleInSection key={book.title} delay={index * 0.1}>
+                <a
+                  href={book.link}
+                  className="group block rounded-xl border border-border/40 bg-card/50 dark:bg-card/30 p-6 transition-opacity duration-300 hover-elevate h-full"
+                  data-testid={`book-card-${index}`}
+                >
+                  <span className="inline-flex px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary mb-5" data-testid={`book-type-${index}`}>
+                    {book.type}
+                  </span>
+                  <h3 className="font-bold text-lg mb-3" data-testid={`book-title-${index}`}>
+                    {book.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed" data-testid={`book-description-${index}`}>
+                    {book.description}
+                  </p>
+                  <div className="mt-5 flex items-center gap-1.5 text-primary text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-testid={`book-link-${index}`}>
+                    <span>Read more</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </div>
+                </a>
+              </ScaleInSection>
+            ))}
           </div>
         </div>
       </section>
@@ -521,19 +421,13 @@ export default function Home() {
       <section id="skills" className="py-24 md:py-32 px-6" data-testid="skills-section">
         <div className="max-w-3xl mx-auto text-center">
           <FadeInSection>
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <Gamepad2 className="w-5 h-5 text-primary" />
-              <span className="text-sm uppercase tracking-[0.2em] text-primary font-medium" data-testid="skills-label">What I Do</span>
-            </div>
-            <h2 className="font-serif text-3xl md:text-5xl font-bold mb-4 tracking-tight" data-testid="skills-title">
-              Skills & <em className="font-normal text-primary">Interests</em>
+            <span className="text-xs uppercase tracking-[0.25em] text-primary font-semibold mb-5 block" data-testid="skills-label">What I Do</span>
+            <h2 className="font-serif text-3xl md:text-4xl font-normal mb-16 tracking-tight leading-snug" data-testid="skills-title">
+              Skills & interests.
             </h2>
-            <p className="text-muted-foreground text-lg mb-16 max-w-xl mx-auto" data-testid="skills-description">
-              The intersection of my professional expertise and personal passions.
-            </p>
           </FadeInSection>
 
-          <FadeInSection delay={0.2}>
+          <FadeInSection delay={0.15}>
             <div className="flex flex-wrap justify-center gap-3" data-testid="skills-list">
               {skills.map((skill, index) => (
                 <motion.div
@@ -541,15 +435,14 @@ export default function Home() {
                   initial={{ opacity: 0, scale: 0.8 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.4, delay: index * 0.03, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <Badge
-                    variant="outline"
-                    className="px-4 py-2 text-sm font-normal cursor-default"
+                  <span
+                    className="inline-flex px-4 py-2 rounded-full border border-border/60 text-sm text-muted-foreground cursor-default"
                     data-testid={`skill-tag-${index}`}
                   >
                     {skill}
-                  </Badge>
+                  </span>
                 </motion.div>
               ))}
             </div>
