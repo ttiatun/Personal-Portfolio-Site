@@ -12,6 +12,7 @@ import logoPath from "@assets/tiatun-final-hand-light_1772874567927.png";
 import gblLogoPath from "@assets/GBL_Logo_Crop_2_1772885036876.png";
 import neLogoPath from "@assets/Favicon_1772885136769.png";
 import bkLogoPath from "@assets/BrandingKit_-_Black_Text_-_Edited_1772885189443.png";
+import lbpLogoPath from "@assets/liberiabillpay_icon.png";
 import AuroraCanvas from "@/components/aurora-canvas";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -98,7 +99,8 @@ const tools = [
     name: "LiberiaBillPay",
     description: "A bill payment and financial services app built for the Liberian diaspora — making it easy to pay utilities and send money back home.",
     link: "https://paybillsliberia.tiatun.com/",
-    icon: CreditCard,
+    icon: null,
+    logoSrc: lbpLogoPath,
     status: "PLANNING" as const,
   },
 ];
