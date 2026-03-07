@@ -226,6 +226,38 @@
     inset: -1px;
   }
 
+  .manus-bg {
+    background: linear-gradient(
+      160deg,
+      hsl(225 45% 38%) 0%,
+      hsl(235 40% 42%) 30%,
+      hsl(250 38% 45%) 50%,
+      hsl(240 42% 40%) 70%,
+      hsl(220 45% 38%) 100%
+    );
+  }
+
+  .manus-blob {
+    filter: blur(80px);
+    opacity: 0.7;
+    mix-blend-mode: screen;
+  }
+
+  .manus-blob-1 {
+    background: radial-gradient(ellipse at 30% 40%, hsl(280 50% 55% / 0.6) 0%, transparent 60%);
+    animation: manus-drift-1 12s ease-in-out infinite;
+  }
+
+  .manus-blob-2 {
+    background: radial-gradient(ellipse at 70% 30%, hsl(260 55% 50% / 0.5) 0%, transparent 55%);
+    animation: manus-drift-2 15s ease-in-out infinite;
+  }
+
+  .manus-blob-3 {
+    background: radial-gradient(ellipse at 50% 70%, hsl(300 40% 52% / 0.4) 0%, transparent 50%);
+    animation: manus-drift-3 18s ease-in-out infinite;
+  }
+
   .glass-card {
     background: hsl(var(--card) / 0.6);
     backdrop-filter: blur(20px);
@@ -250,3 +282,23 @@
   animation: gradient-shift 15s ease infinite;
 }
 
+@keyframes manus-drift-1 {
+  0%, 100% { transform: translate(0%, 0%) scale(1); }
+  25% { transform: translate(10%, -8%) scale(1.1); }
+  50% { transform: translate(-5%, 12%) scale(0.95); }
+  75% { transform: translate(-12%, -5%) scale(1.05); }
+}
+
+@keyframes manus-drift-2 {
+  0%, 100% { transform: translate(0%, 0%) scale(1); }
+  25% { transform: translate(-15%, 10%) scale(1.08); }
+  50% { transform: translate(8%, -6%) scale(1.12); }
+  75% { transform: translate(12%, 8%) scale(0.92); }
+}
+
+@keyframes manus-drift-3 {
+  0%, 100% { transform: translate(0%, 0%) scale(1); }
+  25% { transform: translate(8%, 15%) scale(1.05); }
+  50% { transform: translate(-10%, -8%) scale(1.1); }
+  75% { transform: translate(5%, -12%) scale(0.98); }
+}
