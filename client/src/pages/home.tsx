@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useAnimation } from "framer-motion";
-import { ChevronDown, ExternalLink, Wrench, BookOpen, Sparkles, Church, Plane, Sun, Moon, Globe, Rocket, Landmark, ArrowRight, ChevronDownIcon, Heart } from "lucide-react";
+import { ChevronDown, ExternalLink, Wrench, BookOpen, Sparkles, Church, Plane, Sun, Moon, Globe, Rocket, Landmark, ArrowRight, ChevronDownIcon, Heart, Bot, Store } from "lucide-react";
 import { SiGithub, SiX, SiLinkedin } from "react-icons/si";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
@@ -284,37 +284,55 @@ export default function Home() {
 
           <div className="space-y-6">
             <FadeInSection delay={0.1}>
-              <p className="text-base md:text-lg leading-relaxed text-muted-foreground" data-testid="about-govcon-text">
-                Hey — glad you're here. I'm a <strong className="text-foreground font-semibold">government contract advisor</strong> who helps small businesses navigate the complex world of federal procurement. I've spent years learning the ins and outs of SAM.gov, NAICS codes, capability statements, and proposal writing — and now I help others shortcut that learning curve.
+              <p className="text-base md:text-lg leading-relaxed text-muted-foreground" data-testid="about-origin-text">
+                I was born in exile during the Liberian Civil War. My parents were refugees. We survived, we moved, and eventually I made it to the United States in 2014 — with ambition and a point to prove.
               </p>
             </FadeInSection>
 
             <FadeInSection delay={0.15}>
-              <p className="text-base md:text-lg leading-relaxed text-muted-foreground" data-testid="about-indie-text">
-                Outside of contracting, I'm an <strong className="text-foreground font-semibold">indie hacker</strong> — I build tools and products that solve real problems, mostly in the govtech and small business space. I believe the best way to learn is to ship.
+              <p className="text-base md:text-lg leading-relaxed text-muted-foreground" data-testid="about-adza-text">
+                I launched my first company, <strong className="text-foreground font-semibold">Adza.io</strong>, a digital ad server platform, and sold it within a year. After that exit, I turned my attention to digital media — studying how brands grow, how audiences are built, and how technology is reshaping every industry it touches. That season sharpened me. It's where I developed a deep expertise in <strong className="text-foreground font-semibold">AI</strong>, eventually building complex custom agents for clients across industries — and realizing there was a massive gap in the market for verified, elite-level AI and automation talent.
               </p>
             </FadeInSection>
 
             <FadeInSection delay={0.2}>
-              <p className="text-base md:text-lg leading-relaxed text-muted-foreground" data-testid="about-church-text">
-                On Sundays (and most weeknights), you'll find me serving as a <strong className="text-foreground font-semibold">church youth leader</strong>. Pouring into the next generation is one of the most meaningful things I do. It keeps me grounded and reminds me why I build.
+              <p className="text-base md:text-lg leading-relaxed text-muted-foreground" data-testid="about-products-text">
+                That's why I built <strong className="text-foreground font-semibold">NotionExperts.com</strong> — a curated marketplace connecting businesses with verified Notion consultants, vibe coders, and AI agent builders. I also run <strong className="text-foreground font-semibold">BrandingKit.io</strong>, a SaaS design and marketing platform that helps founders build professional brand identities in 12 guided steps. Both are tools I built because I needed them and the market didn't have them.
               </p>
             </FadeInSection>
 
             <FadeInSection delay={0.25}>
-              <p className="text-base md:text-lg leading-relaxed text-muted-foreground" data-testid="about-fpv-text">
-                And when I need to clear my head? I grab my FPV drone and go flying. Being an <strong className="text-primary font-semibold">FPV drone pilot</strong> is part hobby, part obsession — there's nothing quite like the rush of first-person flight at 80mph.
+              <p className="text-base md:text-lg leading-relaxed text-muted-foreground" data-testid="about-govbidlab-text">
+                My most focused work right now is <strong className="text-foreground font-semibold">GovBidLab</strong>. The federal government spends hundreds of billions of dollars a year on technology — and most innovative tech startups never see a dollar of it because they don't know how to play the game. I built GovBidLab specifically to change that. I help tech startups break into federal sales, win SBIR grants, and build the infrastructure to become the next govtech unicorn. This isn't general contracting advice — it's a focused, strategic practice for founders who are ready to add the government as a serious revenue channel.
+              </p>
+            </FadeInSection>
+
+            <FadeInSection delay={0.3}>
+              <p className="text-base md:text-lg leading-relaxed text-muted-foreground" data-testid="about-personal-text">
+                I'm also a <strong className="text-foreground font-semibold">church youth leader</strong> of 15+ years, an <strong className="text-foreground font-semibold">FPV drone pilot</strong>, and someone who believes the best way to live is to build things that matter.
+              </p>
+            </FadeInSection>
+
+            <FadeInSection delay={0.35}>
+              <p className="text-base md:text-lg leading-relaxed text-foreground font-semibold" data-testid="about-closing-text">
+                I'm on my way to the billionaire club. If you've got the work ethic to match your vision, follow along.
               </p>
             </FadeInSection>
           </div>
 
-          <FadeInSection delay={0.3}>
+          <FadeInSection delay={0.4}>
             <div className="mt-10 flex flex-wrap gap-3" data-testid="identity-tags">
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border/60 text-sm text-muted-foreground" data-testid="tag-govcon">
                 <Landmark className="w-3.5 h-3.5 text-primary/70" /> Gov Contract Advisor
               </span>
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border/60 text-sm text-muted-foreground" data-testid="tag-ai">
+                <Bot className="w-3.5 h-3.5 text-primary/70" /> AI Agency Expert
+              </span>
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border/60 text-sm text-muted-foreground" data-testid="tag-indie">
                 <Sparkles className="w-3.5 h-3.5 text-primary/70" /> Indie Hacker
+              </span>
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border/60 text-sm text-muted-foreground" data-testid="tag-marketplace">
+                <Store className="w-3.5 h-3.5 text-primary/70" /> Marketplace Builder
               </span>
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border/60 text-sm text-muted-foreground" data-testid="tag-youth">
                 <Church className="w-3.5 h-3.5 text-primary/70" /> Youth Leader
