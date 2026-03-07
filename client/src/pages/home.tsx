@@ -189,19 +189,11 @@ export default function Home() {
             </Button>
           </div>
         </nav>
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-          data-testid="hero-video"
-        >
-          <source src="https://cdn.coverr.co/videos/coverr-purple-clouds-in-the-sky-4806/1080p.mp4" type="video/mp4" />
-        </video>
 
-        <div className="absolute inset-0 gradient-hero" />
-        <div className="absolute inset-0 gradient-mesh animate-gradient" />
+        <div className="absolute inset-0 manus-bg" />
+        <div className="absolute inset-0 manus-blob manus-blob-1" />
+        <div className="absolute inset-0 manus-blob manus-blob-2" />
+        <div className="absolute inset-0 manus-blob manus-blob-3" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
 
         <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
@@ -235,7 +227,7 @@ export default function Home() {
           transition={{ delay: 1.2, duration: 0.8 }}
           className="absolute bottom-8 left-0 right-0 z-10 flex justify-center"
         >
-          <a href="#about" className="inline-flex flex-col items-center gap-2 text-black/50 transition-opacity duration-300" data-testid="scroll-indicator">
+          <a href="#about" className="inline-flex flex-col items-center gap-2 text-white/60 transition-opacity duration-300" data-testid="scroll-indicator">
             <span className="text-xs uppercase tracking-[0.2em]">Scroll to explore</span>
             <motion.div
               animate={{ y: [0, 8, 0] }}
@@ -503,8 +495,9 @@ export default function Home() {
       </section>
 
       <section className="relative py-24 md:py-32 overflow-hidden" data-testid="cta-section">
-        <div className="absolute inset-0 gradient-hero animate-gradient opacity-90" />
-        <div className="absolute inset-0 gradient-mesh" />
+        <div className="absolute inset-0 manus-bg" />
+        <div className="absolute inset-0 manus-blob manus-blob-1" />
+        <div className="absolute inset-0 manus-blob manus-blob-2" />
         <div className="relative z-10 px-6 text-center">
           <FadeInSection>
             <h2 className="font-serif text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight" data-testid="cta-title">
