@@ -86,14 +86,14 @@ const tools = [
     description: "A SaaS design and marketing platform that helps founders build professional brand identities in 12 guided steps.",
     link: "https://brandingkit.io",
     icon: Palette,
-    status: "LIVE" as const,
+    status: "BUILDING" as const,
   },
   {
     name: "LiberiaBillPay",
     description: "A bill payment and financial services app built for the Liberian diaspora — making it easy to pay utilities and send money back home.",
-    link: "https://liberiabillpay.app",
+    link: "https://paybillsliberia.tiatun.com/",
     icon: CreditCard,
-    status: "BUILDING" as const,
+    status: "PLANNING" as const,
   },
 ];
 
@@ -389,8 +389,8 @@ export default function Home() {
                       {tool.description}
                     </p>
                     <div className="mt-auto">
-                      <span className={`inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider ${tool.status === "LIVE" ? "text-emerald-500" : "text-amber-500"}`} data-testid={`tool-status-${index}`}>
-                        <span className={`w-1.5 h-1.5 rounded-full ${tool.status === "LIVE" ? "bg-emerald-500" : "bg-amber-500"}`} />
+                      <span className={`inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider ${tool.status === "LIVE" ? "text-emerald-500" : tool.status === "BUILDING" ? "text-amber-500" : "text-blue-400"}`} data-testid={`tool-status-${index}`}>
+                        <span className={`w-1.5 h-1.5 rounded-full ${tool.status === "LIVE" ? "bg-emerald-500" : tool.status === "BUILDING" ? "bg-amber-500" : "bg-blue-400"}`} />
                         {tool.status}
                       </span>
                     </div>
