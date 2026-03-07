@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
 import logoPath from "@assets/tiatun-final-hand-light_1772874567927.png";
+import AuroraCanvas from "@/components/aurora-canvas";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef(null);
@@ -191,10 +192,7 @@ export default function Home() {
           </div>
         </nav>
 
-        <div className="absolute inset-0 manus-bg" />
-        <div className="absolute inset-0 manus-blob manus-blob-1" />
-        <div className="absolute inset-0 manus-blob manus-blob-2" />
-        <div className="absolute inset-0 manus-blob manus-blob-3" />
+        <AuroraCanvas />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
 
         <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
