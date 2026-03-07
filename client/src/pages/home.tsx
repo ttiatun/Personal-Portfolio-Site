@@ -567,39 +567,6 @@ export default function Home() {
             </FadeInSection>
           </div>
         </div>
-
-        <div className="border-t border-white/10 px-6 py-10">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
-            <div data-testid="footer-about">
-              <p className="text-white/60 text-sm leading-relaxed mb-4">
-                Entrepreneur, government contract advisor, and builder connecting the dots between tech, business, and community.
-              </p>
-              <a href="mailto:hello@tiatun.com" className="text-white/40 text-sm transition-opacity duration-300 hover:opacity-70" data-testid="footer-email">
-                hello@tiatun.com
-              </a>
-              <p className="text-white/30 text-xs mt-4" data-testid="footer-copyright">
-                &copy; {new Date().getFullYear()} tiatun.com. All rights reserved.
-              </p>
-            </div>
-
-            <div data-testid="footer-nav">
-              <nav className="flex flex-col gap-3">
-                <a href="#about" className="text-white/60 text-sm transition-opacity duration-300 hover:opacity-70" data-testid="footer-link-about">About</a>
-                <a href="#tools" className="text-white/60 text-sm transition-opacity duration-300 hover:opacity-70" data-testid="footer-link-tools">Tools</a>
-                <a href="#free-tools" className="text-white/60 text-sm transition-opacity duration-300 hover:opacity-70" data-testid="footer-link-resources">Resources</a>
-                <a href="#skills" className="text-white/60 text-sm transition-opacity duration-300 hover:opacity-70" data-testid="footer-link-skills">Skills</a>
-              </nav>
-            </div>
-
-            <div data-testid="footer-social">
-              <nav className="flex flex-col gap-3">
-                <a href="#" className="text-white/60 text-sm transition-opacity duration-300 hover:opacity-70" data-testid="social-linkedin">LinkedIn</a>
-                <a href="#" className="text-white/60 text-sm transition-opacity duration-300 hover:opacity-70" data-testid="social-github">GitHub</a>
-                <a href="#" className="text-white/60 text-sm transition-opacity duration-300 hover:opacity-70" data-testid="social-x">X</a>
-              </nav>
-            </div>
-          </div>
-        </div>
       </footer>
     </div>
   );
