@@ -5,6 +5,7 @@ import { SiGithub, SiX, SiLinkedin } from "react-icons/si";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
+import AuroraCanvas from "@/components/aurora-canvas";
 import logoPath from "@assets/tiatun-final-hand-light_1772874567927.png";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -191,11 +192,8 @@ export default function Home() {
           </div>
         </nav>
 
-        <div className="absolute inset-0 manus-bg" />
-        <div className="absolute inset-0 manus-blob manus-blob-1" />
-        <div className="absolute inset-0 manus-blob manus-blob-2" />
-        <div className="absolute inset-0 manus-blob manus-blob-3" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
+        <AuroraCanvas />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" style={{ zIndex: 1 }} />
 
         <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
           <motion.div
