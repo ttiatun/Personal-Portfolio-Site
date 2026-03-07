@@ -227,23 +227,24 @@ export default function Home() {
             Government contract advisor by day, indie hacker by passion, youth leader by calling, FPV pilot by heart.
           </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.2, duration: 0.8 }}
-            className="mt-16"
-          >
-            <a href="#about" className="inline-flex flex-col items-center gap-2 text-white/60 transition-opacity duration-300" data-testid="scroll-indicator">
-              <span className="text-xs uppercase tracking-[0.2em]">Scroll to explore</span>
-              <motion.div
-                animate={{ y: [0, 8, 0] }}
-                transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-              >
-                <ChevronDown className="w-5 h-5" />
-              </motion.div>
-            </a>
-          </motion.div>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.2, duration: 0.8 }}
+          className="absolute bottom-8 left-0 right-0 z-10 flex justify-center"
+        >
+          <a href="#about" className="inline-flex flex-col items-center gap-2 text-white/60 transition-opacity duration-300" data-testid="scroll-indicator">
+            <span className="text-xs uppercase tracking-[0.2em]">Scroll to explore</span>
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+            >
+              <ChevronDown className="w-5 h-5" />
+            </motion.div>
+          </a>
+        </motion.div>
       </section>
 
       <section id="about" className="py-24 md:py-32 px-6" data-testid="about-section">
