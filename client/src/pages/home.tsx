@@ -568,7 +568,7 @@ export default function Home() {
           </div>
         </div>
         <div className="border-t border-white/10 px-6 py-6">
-          <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="w-full flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-white/30 text-xs" data-testid="footer-copyright">
               &copy; {new Date().getFullYear()} Watch Digital Media. Made with Love in Replit.
             </p>
