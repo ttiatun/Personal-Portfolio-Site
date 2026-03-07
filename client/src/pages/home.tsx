@@ -227,7 +227,7 @@ export default function Home() {
           transition={{ delay: 1.2, duration: 0.8 }}
           className="absolute bottom-8 left-0 right-0 z-10 flex justify-center"
         >
-          <a href="#about" className="inline-flex flex-col items-center gap-2 text-white/60 transition-opacity duration-300" data-testid="scroll-indicator">
+          <a href="#about" className="inline-flex flex-col items-center gap-2 text-black/50 dark:text-white/60 transition-opacity duration-300" data-testid="scroll-indicator">
             <span className="text-xs uppercase tracking-[0.2em]">Scroll to explore</span>
             <motion.div
               animate={{ y: [0, 8, 0] }}
