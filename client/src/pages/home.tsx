@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useAnimation } from "framer-motion";
-import { ChevronDown, ExternalLink, Wrench, BookOpen, Sparkles, Church, Plane, Sun, Moon, Globe, Rocket, Landmark, ArrowRight, ChevronDownIcon, Heart, Bot, Store, CreditCard, Palette } from "lucide-react";
+import { ChevronDown, ExternalLink, Wrench, BookOpen, Sparkles, Church, Plane, Sun, Moon, Globe, Rocket, Landmark, ArrowRight, ChevronDownIcon, Heart, Bot, Store, CreditCard, Palette, Code, Megaphone, Cpu, PenTool, Layers, DollarSign, Users, Video, Briefcase, FileText, Search, Zap, LayoutGrid } from "lucide-react";
 import { SiGithub, SiX, SiLinkedin } from "react-icons/si";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
@@ -154,21 +154,26 @@ const books = [
 ];
 
 const skills = [
-  "Government Contracting",
-  "Federal Procurement",
-  "SAM.gov",
-  "Proposal Writing",
-  "Small Business Development",
-  "Web Development",
-  "SaaS Building",
-  "Product Strategy",
-  "FPV Drone Racing",
-  "Drone Cinematography",
-  "Youth Leadership",
-  "Public Speaking",
-  "Community Building",
-  "AI & Automation",
-  "Business Strategy",
+  { label: "Government Contracting", icon: Landmark },
+  { label: "Federal Procurement", icon: Search },
+  { label: "Proposal Writing", icon: FileText },
+  { label: "Software Development", icon: Code },
+  { label: "Vibe Coding", icon: Zap },
+  { label: "Indie Hacking", icon: Rocket },
+  { label: "Product Building", icon: Layers },
+  { label: "AI Agents", icon: Bot },
+  { label: "AI Tools & Automation", icon: Cpu },
+  { label: "Marketing Automation", icon: Megaphone },
+  { label: "Notion", icon: LayoutGrid },
+  { label: "Design & Figma", icon: PenTool },
+  { label: "Youth Leadership", icon: Church },
+  { label: "FPV Drone Piloting", icon: Plane },
+  { label: "Community Building", icon: Users },
+  { label: "Revenue Strategy", icon: DollarSign },
+  { label: "Small Business Dev", icon: Briefcase },
+  { label: "Content Creation", icon: Video },
+  { label: "Public Speaking", icon: Globe },
+  { label: "SaaS Building", icon: Sparkles },
 ];
 
 
@@ -501,32 +506,36 @@ export default function Home() {
       </section>
 
       <section id="skills" className="py-24 md:py-32 px-6" data-testid="skills-section">
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="max-w-4xl mx-auto">
           <FadeInSection>
-            <span className="text-xs uppercase tracking-[0.25em] text-primary font-semibold mb-5 block" data-testid="skills-label">What I Do</span>
+            <span className="text-xs uppercase tracking-[0.25em] text-primary font-semibold mb-5 block" data-testid="skills-label">Skills & Interests</span>
             <h2 className="font-serif text-3xl md:text-4xl font-normal mb-16 tracking-tight leading-snug" data-testid="skills-title">
-              Skills & interests.
+              What I bring to the table.
             </h2>
           </FadeInSection>
 
           <FadeInSection delay={0.15}>
-            <div className="flex flex-wrap justify-center gap-3" data-testid="skills-list">
-              {skills.map((skill, index) => (
-                <motion.div
-                  key={skill}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.03, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <span
-                    className="inline-flex px-4 py-2 rounded-full border border-border/60 text-sm text-muted-foreground cursor-default"
-                    data-testid={`skill-tag-${index}`}
+            <div className="flex flex-wrap gap-3" data-testid="skills-list">
+              {skills.map((skill, index) => {
+                const SkillIcon = skill.icon;
+                return (
+                  <motion.div
+                    key={skill.label}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: index * 0.03, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    {skill}
-                  </span>
-                </motion.div>
-              ))}
+                    <span
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-border/60 text-sm text-muted-foreground cursor-default"
+                      data-testid={`skill-tag-${index}`}
+                    >
+                      <SkillIcon className="w-3.5 h-3.5 text-primary/70" />
+                      {skill.label}
+                    </span>
+                  </motion.div>
+                );
+              })}
             </div>
           </FadeInSection>
         </div>
