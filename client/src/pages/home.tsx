@@ -165,49 +165,30 @@ const skills = [
   "Business Strategy",
 ];
 
-const navItems = [
-  { label: "About", href: "#about" },
-  { label: "Tools", href: "#tools" },
-  { label: "Free Resources", href: "#free-tools" },
-  { label: "Books", href: "#books" },
-  { label: "Skills", href: "#skills" },
-];
 
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
 
   return (
     <div className="min-h-screen bg-background" data-testid="home-page">
-      <nav className="fixed top-0 left-0 right-0 z-50 glass-card" data-testid="nav-bar">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
-          <a href="#" className="font-serif text-xl font-bold tracking-tight" data-testid="nav-logo">
-            tiatun<span className="text-primary">.com</span>
-          </a>
-          <div className="hidden md:flex items-center gap-8 flex-1 justify-center">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-sm text-muted-foreground transition-colors duration-300"
-                data-testid={`nav-link-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <Button
-            size="icon"
-            variant="ghost"
-            onClick={toggleTheme}
-            data-testid="button-theme-toggle"
-            aria-label="Toggle dark mode"
-          >
-            {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
-          </Button>
-        </div>
-      </nav>
-
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden" data-testid="hero-section">
+        <nav className="absolute top-0 left-0 right-0 z-20 w-full" data-testid="nav-bar">
+          <div className="w-full px-6 py-4 flex items-center justify-between gap-4">
+            <a href="#" className="font-serif text-xl font-bold tracking-tight text-white" data-testid="nav-logo">
+              tiatun<span className="text-white/70">.com</span>
+            </a>
+            <Button
+              size="icon"
+              variant="ghost"
+              onClick={toggleTheme}
+              className="text-white/80 no-default-hover-elevate no-default-active-elevate"
+              data-testid="button-theme-toggle"
+              aria-label="Toggle dark mode"
+            >
+              {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+            </Button>
+          </div>
+        </nav>
         <video
           autoPlay
           muted
