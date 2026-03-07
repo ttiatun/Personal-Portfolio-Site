@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useAnimation } from "framer-motion";
-import { ChevronDown, ExternalLink, Wrench, BookOpen, Sparkles, Church, Plane, Sun, Moon, Globe, Rocket, Landmark, ArrowRight, ChevronDownIcon, Heart, Bot, Store } from "lucide-react";
+import { ChevronDown, ExternalLink, Wrench, BookOpen, Sparkles, Church, Plane, Sun, Moon, Globe, Rocket, Landmark, ArrowRight, ChevronDownIcon, Heart, Bot, Store, CreditCard, Palette } from "lucide-react";
 import { SiGithub, SiX, SiLinkedin } from "react-icons/si";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
@@ -69,23 +69,30 @@ function ScaleInSection({ children, className = "", delay = 0 }: { children: Rea
 const tools = [
   {
     name: "GovBidLab",
-    description: "An all-in-one platform to help small businesses find, track, and win government contracts — with SAM.gov sync, bid alerts, and proposal templates.",
-    link: "#",
+    description: "Helping tech startups break into federal sales, win SBIR grants, and build the infrastructure to become the next govtech unicorn.",
+    link: "https://govbidlab.com",
     icon: Landmark,
     status: "LIVE" as const,
   },
   {
-    name: "ContractIQ",
-    description: "AI-powered contract analysis that reviews government solicitations and highlights key requirements, deadlines, and compliance checkpoints.",
-    link: "#",
-    icon: Sparkles,
-    status: "BUILDING" as const,
+    name: "NotionExperts",
+    description: "A curated marketplace connecting businesses with verified Notion consultants, vibe coders, and AI agent builders.",
+    link: "https://notionexperts.com",
+    icon: Store,
+    status: "LIVE" as const,
   },
   {
-    name: "ProposalForge",
-    description: "A structured proposal builder tailored for federal contracting — from capability statements to full technical volumes.",
-    link: "#",
-    icon: BookOpen,
+    name: "BrandingKit.io",
+    description: "A SaaS design and marketing platform that helps founders build professional brand identities in 12 guided steps.",
+    link: "https://brandingkit.io",
+    icon: Palette,
+    status: "LIVE" as const,
+  },
+  {
+    name: "LiberiaBillPay",
+    description: "A bill payment and financial services app built for the Liberian diaspora — making it easy to pay utilities and send money back home.",
+    link: "https://liberiabillpay.app",
+    icon: CreditCard,
     status: "BUILDING" as const,
   },
 ];
@@ -349,31 +356,36 @@ export default function Home() {
         <div className="max-w-5xl mx-auto">
           <FadeInSection>
             <span className="text-xs uppercase tracking-[0.25em] text-primary font-semibold mb-5 block" data-testid="tools-label">My Tools</span>
-            <h2 className="font-serif text-3xl md:text-4xl font-normal mb-16 tracking-tight leading-snug" data-testid="tools-title">
+            <h2 className="font-serif text-3xl md:text-4xl font-normal mb-6 tracking-tight leading-snug" data-testid="tools-title">
               What I'm building.
             </h2>
+            <p className="text-muted-foreground text-base md:text-lg mb-16 max-w-2xl" data-testid="tools-subtitle">
+              I've launched over 15 products — some acquired, some discontinued, a few that flopped. These are the ones that stuck.
+            </p>
           </FadeInSection>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 gap-6">
             {tools.map((tool, index) => {
               const IconComponent = tool.icon;
               return (
                 <ScaleInSection key={tool.name} delay={index * 0.1}>
                   <a
                     href={tool.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="group block rounded-xl border border-border/40 bg-card/50 dark:bg-card/30 p-6 transition-opacity duration-300 hover-elevate h-full"
                     data-testid={`tool-card-${index}`}
                   >
-                    <div className="flex items-start justify-between mb-8">
+                    <div className="flex items-start justify-between mb-6">
                       <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
                         <IconComponent className="w-5 h-5 text-primary" />
                       </div>
                       <ExternalLink className="w-4 h-4 text-muted-foreground/40 group-hover:text-muted-foreground transition-colors duration-300 mt-1" />
                     </div>
-                    <h3 className="font-bold text-lg mb-3" data-testid={`tool-name-${index}`}>
+                    <h3 className="font-bold text-lg mb-2" data-testid={`tool-name-${index}`}>
                       {tool.name}
                     </h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-6" data-testid={`tool-description-${index}`}>
+                    <p className="text-muted-foreground text-sm leading-relaxed mb-5" data-testid={`tool-description-${index}`}>
                       {tool.description}
                     </p>
                     <div className="mt-auto">
@@ -387,6 +399,12 @@ export default function Home() {
               );
             })}
           </div>
+
+          <FadeInSection delay={0.5}>
+            <p className="text-muted-foreground/60 text-sm mt-10 text-center italic" data-testid="tools-failed-note">
+              Plus 10+ discontinued or acquired projects — including Adza (ad server, sold), Aicolors, Comingsoonkit, Kradle, Zippoffers, Domaingles, and more. Not every bet lands, but every one teaches.
+            </p>
+          </FadeInSection>
         </div>
       </section>
 
