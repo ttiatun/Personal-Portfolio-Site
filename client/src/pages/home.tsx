@@ -291,25 +291,25 @@ export default function Home() {
 
             <FadeInSection delay={0.15}>
               <p className="text-base md:text-lg leading-relaxed text-muted-foreground" data-testid="about-adza-text">
-                I launched my first company, <strong className="text-foreground font-semibold">Adza.io</strong>, a digital ad server platform, and sold it within a year. After that exit, I turned my attention to digital media — studying how brands grow, how audiences are built, and how technology is reshaping every industry it touches. That season sharpened me. It's where I developed a deep expertise in <strong className="text-foreground font-semibold">AI</strong>, eventually building complex custom agents for clients across industries — and realizing there was a massive gap in the market for verified, elite-level AI and automation talent.
+                I launched my first company, <a href="https://adza.io" target="_blank" rel="noopener noreferrer" className="text-foreground font-semibold underline decoration-primary/40 underline-offset-2 transition-opacity duration-300 hover:opacity-70">Adza.io</a>, a digital ad server platform, and sold it within a year. After that exit, I turned my attention to digital media — studying how brands grow, how audiences are built, and how technology is reshaping every industry it touches. That season sharpened me. It's where I developed a deep expertise in <strong className="text-foreground font-semibold">AI</strong>, eventually building complex custom agents for clients across industries — and realizing there was a massive gap in the market for verified, elite-level AI and automation talent.
               </p>
             </FadeInSection>
 
             <FadeInSection delay={0.2}>
               <p className="text-base md:text-lg leading-relaxed text-muted-foreground" data-testid="about-products-text">
-                That's why I built <strong className="text-foreground font-semibold">NotionExperts.com</strong> — a curated marketplace connecting businesses with verified Notion consultants, vibe coders, and AI agent builders. I also run <strong className="text-foreground font-semibold">BrandingKit.io</strong>, a SaaS design and marketing platform that helps founders build professional brand identities in 12 guided steps. Both are tools I built because I needed them and the market didn't have them.
+                That's why I built <a href="https://notionexperts.com" target="_blank" rel="noopener noreferrer" className="text-foreground font-semibold underline decoration-primary/40 underline-offset-2 transition-opacity duration-300 hover:opacity-70">NotionExperts.com</a> — a curated marketplace connecting businesses with verified Notion consultants, vibe coders, and AI agent builders. I also run <a href="https://brandingkit.io" target="_blank" rel="noopener noreferrer" className="text-foreground font-semibold underline decoration-primary/40 underline-offset-2 transition-opacity duration-300 hover:opacity-70">BrandingKit.io</a>, a SaaS design and marketing platform that helps founders build professional brand identities in 12 guided steps. Both are tools I built because I needed them and the market didn't have them.
               </p>
             </FadeInSection>
 
             <FadeInSection delay={0.25}>
               <p className="text-base md:text-lg leading-relaxed text-muted-foreground" data-testid="about-govbidlab-text">
-                My most focused work right now is <strong className="text-foreground font-semibold">GovBidLab</strong>. The federal government spends hundreds of billions of dollars a year on technology — and most innovative tech startups never see a dollar of it because they don't know how to play the game. I built GovBidLab specifically to change that. I help tech startups break into federal sales, win SBIR grants, and build the infrastructure to become the next govtech unicorn. This isn't general contracting advice — it's a focused, strategic practice for founders who are ready to add the government as a serious revenue channel.
+                My most focused work right now is <a href="https://govbidlab.com" target="_blank" rel="noopener noreferrer" className="text-foreground font-semibold underline decoration-primary/40 underline-offset-2 transition-opacity duration-300 hover:opacity-70">GovBidLab</a>. The federal government spends hundreds of billions of dollars a year on technology — and most innovative tech startups never see a dollar of it because they don't know how to play the game. I built GovBidLab specifically to change that. I help tech startups break into federal sales, win SBIR grants, and build the infrastructure to become the next govtech unicorn. This isn't general contracting advice — it's a focused, strategic practice for founders who are ready to add the government as a serious revenue channel.
               </p>
             </FadeInSection>
 
             <FadeInSection delay={0.3}>
               <p className="text-base md:text-lg leading-relaxed text-muted-foreground" data-testid="about-personal-text">
-                I'm also a <strong className="text-foreground font-semibold">church youth leader</strong> of 15+ years, an <strong className="text-foreground font-semibold">FPV drone pilot</strong>, and someone who believes the best way to live is to build things that matter.
+                I'm also a <a href="https://holyverse.org" target="_blank" rel="noopener noreferrer" className="text-foreground font-semibold underline decoration-primary/40 underline-offset-2 transition-opacity duration-300 hover:opacity-70">church youth leader</a> of 15+ years, an <strong className="text-foreground font-semibold">FPV drone pilot</strong>, and someone who believes the best way to live is to build things that matter.
               </p>
             </FadeInSection>
 
