@@ -1,7 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useAnimation } from "framer-motion";
-import { ChevronDown, ExternalLink, Wrench, BookOpen, Sparkles, Church, Plane, Sun, Moon, Globe, Rocket, Landmark, ArrowRight } from "lucide-react";
+import { ChevronDown, ExternalLink, Wrench, BookOpen, Sparkles, Church, Plane, Sun, Moon, Globe, Rocket, Landmark, ArrowRight, Mail, ChevronDownIcon, Send } from "lucide-react";
 import { SiGithub, SiX, SiLinkedin } from "react-icons/si";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
@@ -154,8 +157,39 @@ const skills = [
 ];
 
 
+const budgetOptions = [
+  { value: "", label: "Select..." },
+  { value: "under-5k", label: "Under $5,000" },
+  { value: "5k-10k", label: "$5,000 – $10,000" },
+  { value: "10k-25k", label: "$10,000 – $25,000" },
+  { value: "25k-50k", label: "$25,000 – $50,000" },
+  { value: "50k-plus", label: "$50,000+" },
+  { value: "not-sure", label: "Not sure yet" },
+];
+
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
+  const { toast } = useToast();
+  const [formData, setFormData] = useState({ name: "", email: "", budget: "", message: "" });
+
+  const contactMutation = useMutation({
+    mutationFn: async (data: typeof formData) => {
+      await apiRequest("POST", "/api/contact", data);
+    },
+    onSuccess: () => {
+      toast({ title: "Message sent", description: "Thanks for reaching out — I'll get back to you soon." });
+      setFormData({ name: "", email: "", budget: "", message: "" });
+    },
+    onError: () => {
+      toast({ title: "Something went wrong", description: "Please try again or email me directly.", variant: "destructive" });
+    },
+  });
+
+  const handleContactSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) return;
+    contactMutation.mutate(formData);
+  };
 
   return (
     <div className="min-h-screen bg-background" data-testid="home-page">
@@ -450,55 +484,124 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="relative py-24 md:py-32 px-6 overflow-hidden" data-testid="cta-section">
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-[#0d0d14] to-[#0a0a0a]" />
+        <div className="relative z-10 max-w-3xl mx-auto text-center">
+          <FadeInSection>
+            <span className="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold mb-5 block" data-testid="cta-label">Let's Work Together</span>
+            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-normal text-white mb-6 tracking-tight leading-snug" data-testid="cta-title">
+              Ready to win your first government contract?
+            </h2>
+            <p className="text-white/50 text-base md:text-lg mb-10 max-w-xl mx-auto" data-testid="cta-subtitle">
+              Whether you're just starting out or looking to scale your contracting business, I'm here to help.
+            </p>
+          </FadeInSection>
+          <FadeInSection delay={0.15}>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold px-8 py-3.5 rounded-full transition-opacity duration-300 hover:opacity-90"
+              data-testid="button-cta-contact"
+            >
+              <Mail className="w-4 h-4" />
+              Get in Touch
+            </a>
+          </FadeInSection>
+        </div>
+      </section>
+
       <footer className="bg-[#0a0a0a] text-white" data-testid="footer">
-        <div className="px-6 pt-24 md:pt-32 pb-16" data-testid="cta-section">
-          <div className="max-w-5xl mx-auto text-center">
+        <div id="contact" className="px-6 pt-20 md:pt-28 pb-20" data-testid="contact-form-section">
+          <div className="max-w-3xl mx-auto">
             <FadeInSection>
-              <p className="font-serif text-2xl md:text-4xl lg:text-5xl font-light text-white/80 leading-tight tracking-tight mb-12 md:mb-16" data-testid="cta-title">
-                Ready to take your business to the next level?
-              </p>
+              <h2 className="text-4xl md:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight leading-none mb-14" data-testid="contact-heading">
+                <span className="text-white block">Let's Work</span>
+                <span className="text-white/30 block">Together</span>
+              </h2>
             </FadeInSection>
 
-            <FadeInSection delay={0.15}>
-              <a
-                href="#"
-                className="group inline-flex items-center gap-4 transition-opacity duration-300 hover:opacity-80"
-                data-testid="button-cta-work"
-              >
-                <span className="font-serif text-3xl md:text-5xl lg:text-6xl font-light text-white border border-white/20 rounded-full px-10 md:px-16 py-4 md:py-6">
-                  Let's Work Together
-                </span>
-                <span className="flex-shrink-0 w-14 h-14 md:w-20 md:h-20 rounded-full border border-white/20 flex items-center justify-center">
-                  <ArrowRight className="w-6 h-6 md:w-8 md:h-8 text-white" />
-                </span>
-              </a>
+            <FadeInSection delay={0.1}>
+              <form onSubmit={handleContactSubmit} className="space-y-6" data-testid="contact-form">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div>
+                    <label className="block text-white/70 text-sm font-medium mb-2 italic" data-testid="label-name">Name</label>
+                    <input
+                      type="text"
+                      placeholder="Your Name"
+                      value={formData.name}
+                      onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-white/25 transition-colors"
+                      data-testid="input-name"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-white/70 text-sm font-medium mb-2 italic" data-testid="label-email">Email</label>
+                    <input
+                      type="email"
+                      placeholder="Your@email.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-white/25 transition-colors"
+                      data-testid="input-email"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-white/70 text-sm font-medium mb-2 italic" data-testid="label-budget">Budget</label>
+                  <div className="relative">
+                    <select
+                      value={formData.budget}
+                      onChange={(e) => setFormData(prev => ({ ...prev, budget: e.target.value }))}
+                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-white/25 transition-colors appearance-none cursor-pointer"
+                      data-testid="select-budget"
+                    >
+                      {budgetOptions.map(opt => (
+                        <option key={opt.value} value={opt.value} className="bg-[#1a1a1a] text-white">
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDownIcon className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40 pointer-events-none" />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-white/70 text-sm font-medium mb-2 italic" data-testid="label-message">Message</label>
+                  <textarea
+                    placeholder="Message"
+                    rows={5}
+                    value={formData.message}
+                    onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-white/25 transition-colors resize-y"
+                    data-testid="input-message"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={contactMutation.isPending}
+                  className="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold py-3.5 rounded-lg transition-opacity duration-300 hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-2"
+                  data-testid="button-submit-contact"
+                >
+                  {contactMutation.isPending ? "Sending..." : "Submit"}
+                </button>
+              </form>
             </FadeInSection>
           </div>
         </div>
 
         <div className="border-t border-white/10 px-6 py-10">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
             <div data-testid="footer-about">
               <p className="text-white/60 text-sm leading-relaxed mb-4">
                 Entrepreneur, government contract advisor, and builder connecting the dots between tech, business, and community.
               </p>
-              <p className="text-white/40 text-xs" data-testid="footer-copyright">
-                &copy; {new Date().getFullYear()} tiatun.com. All rights reserved.
-              </p>
-            </div>
-
-            <div data-testid="footer-contact">
-              <a
-                href="#"
-                className="inline-block text-sm border border-white/20 rounded-full px-5 py-2 text-white transition-opacity duration-300 hover:opacity-70 mb-4"
-                data-testid="button-start-project"
-              >
-                Start a project
-              </a>
-              <p className="text-white/40 text-xs mb-1">Or get in touch via</p>
-              <a href="mailto:hello@tiatun.com" className="text-white/60 text-sm transition-opacity duration-300 hover:opacity-70" data-testid="footer-email">
+              <a href="mailto:hello@tiatun.com" className="text-white/40 text-sm transition-opacity duration-300 hover:opacity-70" data-testid="footer-email">
                 hello@tiatun.com
               </a>
+              <p className="text-white/30 text-xs mt-4" data-testid="footer-copyright">
+                &copy; {new Date().getFullYear()} tiatun.com. All rights reserved.
+              </p>
             </div>
 
             <div data-testid="footer-nav">

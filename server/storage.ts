@@ -1,20 +1,22 @@
-import { type User, type InsertUser } from "@shared/schema";
+import { type User, type InsertUser, type InsertContactMessage, type ContactMessage } from "@shared/schema";
 import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  insertContactMessage(message: InsertContactMessage): Promise<ContactMessage>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
+  private contactMessages: ContactMessage[];
+  private contactIdCounter: number;
 
   constructor() {
     this.users = new Map();
+    this.contactMessages = [];
+    this.contactIdCounter = 1;
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -32,6 +34,12 @@ export class MemStorage implements IStorage {
     const user: User = { ...insertUser, id };
     this.users.set(id, user);
     return user;
+  }
+
+  async insertContactMessage(message: InsertContactMessage): Promise<ContactMessage> {
+    const contactMessage: ContactMessage = { ...message, id: this.contactIdCounter++ };
+    this.contactMessages.push(contactMessage);
+    return contactMessage;
   }
 }
 
