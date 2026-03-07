@@ -488,10 +488,13 @@ export default function Home() {
         <div id="contact" className="px-6 pt-20 md:pt-28 pb-20" data-testid="contact-form-section">
           <div className="max-w-3xl mx-auto">
             <FadeInSection>
-              <h2 className="text-4xl md:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight leading-none mb-14" data-testid="contact-heading">
-                <span className="text-white block">Let's Work</span>
-                <span className="text-white/30 block">Together</span>
+              <span className="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold mb-5 block" data-testid="contact-label">Let's Work Together</span>
+              <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-normal text-white mb-4 tracking-tight leading-snug" data-testid="contact-heading">
+                Ready to win your first government contract?
               </h2>
+              <p className="text-white/50 text-base md:text-lg mb-14 max-w-2xl" data-testid="contact-subtitle">
+                Whether you're just starting out or looking to scale your contracting business, I'm here to help. Need a custom AI agent for your business? I can do that too.
+              </p>
             </FadeInSection>
 
             <FadeInSection delay={0.1}>
