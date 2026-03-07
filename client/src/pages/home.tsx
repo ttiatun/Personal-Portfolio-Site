@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
 import logoPath from "@assets/tiatun-final-hand-light_1772874567927.png";
 import gblLogoPath from "@assets/GBL_Logo_Crop_2_1772885036876.png";
+import neLogoPath from "@assets/Favicon_1772885136769.png";
 import AuroraCanvas from "@/components/aurora-canvas";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -80,7 +81,8 @@ const tools = [
     name: "NotionExperts",
     description: "A curated marketplace connecting businesses with verified Notion consultants, vibe coders, and AI agent builders.",
     link: "https://notionexperts.com",
-    icon: Store,
+    icon: null,
+    logoSrc: neLogoPath,
     status: "LIVE" as const,
   },
   {
