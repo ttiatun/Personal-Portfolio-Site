@@ -1,8 +1,10 @@
 import { useEffect, useRef } from "react";
 import { motion, useInView, useAnimation } from "framer-motion";
-import { ChevronDown, ExternalLink, Wrench, Gift, BookOpen, Sparkles, Briefcase, Church, Gamepad2, Plane } from "lucide-react";
+import { ChevronDown, ExternalLink, Wrench, Gift, BookOpen, Sparkles, Briefcase, Church, Gamepad2, Plane, Sun, Moon } from "lucide-react";
 import { SiGithub, SiX, SiLinkedin } from "react-icons/si";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { useTheme } from "@/components/theme-provider";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef(null);
@@ -172,6 +174,8 @@ const navItems = [
 ];
 
 export default function Home() {
+  const { theme, toggleTheme } = useTheme();
+
   return (
     <div className="min-h-screen bg-background" data-testid="home-page">
       <nav className="fixed top-0 left-0 right-0 z-50 glass-card" data-testid="nav-bar">
@@ -179,7 +183,7 @@ export default function Home() {
           <a href="#" className="font-serif text-xl font-bold tracking-tight" data-testid="nav-logo">
             tiatun<span className="text-primary">.com</span>
           </a>
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-8 flex-1 justify-center">
             {navItems.map((item) => (
               <a
                 key={item.href}
@@ -191,6 +195,15 @@ export default function Home() {
               </a>
             ))}
           </div>
+          <Button
+            size="icon"
+            variant="ghost"
+            onClick={toggleTheme}
+            data-testid="button-theme-toggle"
+            aria-label="Toggle dark mode"
+          >
+            {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+          </Button>
         </div>
       </nav>
 
