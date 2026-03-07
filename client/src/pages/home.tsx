@@ -5,6 +5,7 @@ import { SiGithub, SiX, SiLinkedin } from "react-icons/si";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
+import logoPath from "@assets/tiatun-final-hand-light_1772874567927.png";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef(null);
@@ -174,8 +175,8 @@ export default function Home() {
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden" data-testid="hero-section">
         <nav className="absolute top-0 left-0 right-0 z-20 w-full" data-testid="nav-bar">
           <div className="w-full px-6 py-4 flex items-center justify-between gap-4">
-            <a href="#" className="font-serif text-xl font-bold tracking-tight text-white" data-testid="nav-logo">
-              tiatun<span className="text-white/70">.com</span>
+            <a href="#" data-testid="nav-logo">
+              <img src={logoPath} alt="tiatun - personal website" className="h-8 brightness-0 invert" />
             </a>
             <Button
               size="icon"
