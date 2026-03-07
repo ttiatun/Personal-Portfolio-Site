@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { motion, useInView, useAnimation } from "framer-motion";
-import { ChevronDown, ExternalLink, Wrench, Gift, BookOpen, Sparkles, Briefcase, Church, Gamepad2, Plane, Sun, Moon, Globe, Rocket, Landmark } from "lucide-react";
+import { ChevronDown, ExternalLink, Wrench, Gift, BookOpen, Sparkles, Briefcase, Church, Gamepad2, Plane, Sun, Moon, Globe, Rocket, Landmark, ArrowRight } from "lucide-react";
 import { SiGithub, SiX, SiLinkedin } from "react-icons/si";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -559,59 +559,74 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="relative py-24 md:py-32 overflow-hidden" data-testid="cta-section">
-        <div className="absolute inset-0 manus-bg" />
-        <div className="absolute inset-0 manus-blob manus-blob-1" />
-        <div className="absolute inset-0 manus-blob manus-blob-2" />
-        <div className="relative z-10 px-6 text-center">
-          <FadeInSection>
-            <h2 className="font-serif text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight" data-testid="cta-title">
-              Let's <em className="font-normal">Connect</em>
-            </h2>
-            <p className="text-white/70 text-lg mb-10 max-w-lg mx-auto" data-testid="cta-description">
-              Whether you're looking for government contracting guidance, want to collaborate on a project, or just want to talk drones.
-            </p>
-          </FadeInSection>
+      <footer className="bg-[#0a0a0a] text-white" data-testid="footer">
+        <div className="px-6 pt-24 md:pt-32 pb-16" data-testid="cta-section">
+          <div className="max-w-5xl mx-auto text-center">
+            <FadeInSection>
+              <p className="font-serif text-2xl md:text-4xl lg:text-5xl font-light text-white/80 leading-tight tracking-tight mb-12 md:mb-16" data-testid="cta-title">
+                Ready to take your business to the next level?
+              </p>
+            </FadeInSection>
 
-          <FadeInSection delay={0.2}>
-            <div className="flex items-center justify-center gap-6" data-testid="social-links">
+            <FadeInSection delay={0.15}>
               <a
                 href="#"
-                className="w-11 h-11 rounded-md bg-white/10 backdrop-blur-sm flex items-center justify-center text-white transition-opacity duration-300 hover:opacity-80"
-                data-testid="social-github"
-                aria-label="GitHub"
+                className="group inline-flex items-center gap-4 transition-opacity duration-300 hover:opacity-80"
+                data-testid="button-cta-work"
               >
-                <SiGithub className="w-5 h-5" />
+                <span className="font-serif text-3xl md:text-5xl lg:text-6xl font-light text-white border border-white/20 rounded-full px-10 md:px-16 py-4 md:py-6">
+                  Let's Work Together
+                </span>
+                <span className="flex-shrink-0 w-14 h-14 md:w-20 md:h-20 rounded-full border border-white/20 flex items-center justify-center">
+                  <ArrowRight className="w-6 h-6 md:w-8 md:h-8 text-white" />
+                </span>
               </a>
+            </FadeInSection>
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 px-6 py-10">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8">
+            <div data-testid="footer-about">
+              <p className="text-white/60 text-sm leading-relaxed mb-4">
+                Entrepreneur, government contract advisor, and builder connecting the dots between tech, business, and community.
+              </p>
+              <p className="text-white/40 text-xs" data-testid="footer-copyright">
+                &copy; {new Date().getFullYear()} tiatun.com. All rights reserved.
+              </p>
+            </div>
+
+            <div data-testid="footer-contact">
               <a
                 href="#"
-                className="w-11 h-11 rounded-md bg-white/10 backdrop-blur-sm flex items-center justify-center text-white transition-opacity duration-300 hover:opacity-80"
-                data-testid="social-x"
-                aria-label="X"
+                className="inline-block text-sm border border-white/20 rounded-full px-5 py-2 text-white transition-opacity duration-300 hover:opacity-70 mb-4"
+                data-testid="button-start-project"
               >
-                <SiX className="w-5 h-5" />
+                Start a project
               </a>
-              <a
-                href="#"
-                className="w-11 h-11 rounded-md bg-white/10 backdrop-blur-sm flex items-center justify-center text-white transition-opacity duration-300 hover:opacity-80"
-                data-testid="social-linkedin"
-                aria-label="LinkedIn"
-              >
-                <SiLinkedin className="w-5 h-5" />
+              <p className="text-white/40 text-xs mb-1">Or get in touch via</p>
+              <a href="mailto:hello@tiatun.com" className="text-white/60 text-sm transition-opacity duration-300 hover:opacity-70" data-testid="footer-email">
+                hello@tiatun.com
               </a>
             </div>
-          </FadeInSection>
-        </div>
-      </section>
 
-      <footer className="py-8 px-6 border-t border-border/50" data-testid="footer">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground" data-testid="footer-copyright">
-            tiatun.com
-          </p>
-          <p className="text-xs text-muted-foreground/60" data-testid="footer-tagline">
-            Built with purpose. Designed with care.
-          </p>
+            <div data-testid="footer-nav">
+              <nav className="flex flex-col gap-3">
+                <a href="#about" className="text-white/60 text-sm transition-opacity duration-300 hover:opacity-70" data-testid="footer-link-about">About</a>
+                <a href="#tools" className="text-white/60 text-sm transition-opacity duration-300 hover:opacity-70" data-testid="footer-link-tools">Tools</a>
+                <a href="#free-tools" className="text-white/60 text-sm transition-opacity duration-300 hover:opacity-70" data-testid="footer-link-resources">Resources</a>
+                <a href="#skills" className="text-white/60 text-sm transition-opacity duration-300 hover:opacity-70" data-testid="footer-link-skills">Skills</a>
+              </nav>
+            </div>
+
+            <div data-testid="footer-social">
+              <nav className="flex flex-col gap-3">
+                <a href="#" className="text-white/60 text-sm transition-opacity duration-300 hover:opacity-70" data-testid="social-linkedin">LinkedIn</a>
+                <a href="#" className="text-white/60 text-sm transition-opacity duration-300 hover:opacity-70" data-testid="social-github">GitHub</a>
+                <a href="#" className="text-white/60 text-sm transition-opacity duration-300 hover:opacity-70" data-testid="social-x">X</a>
+              </nav>
+            </div>
+          </div>
         </div>
       </footer>
     </div>
