@@ -220,6 +220,21 @@ export default function Home() {
             Government contract advisor by day, indie hacker by passion, youth leader by calling, FPV pilot by heart.
           </motion.p>
 
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-10"
+          >
+            <a
+              href="#"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-md bg-white/15 backdrop-blur-sm border border-white/20 text-white font-medium text-base transition-opacity duration-300 hover:opacity-80"
+              data-testid="button-subscribe"
+            >
+              Subscribe
+            </a>
+          </motion.div>
+
         </div>
 
         <motion.div
