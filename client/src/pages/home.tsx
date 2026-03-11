@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useAnimation } from "framer-motion";
-import { ChevronDown, ExternalLink, Wrench, BookOpen, Sparkles, Church, Plane, Sun, Moon, Globe, Rocket, Landmark, ArrowRight, ChevronDownIcon, Heart, Bot, Store, CreditCard, Palette, Code, Megaphone, Cpu, PenTool, Layers, DollarSign, Users, Video, Briefcase, FileText, Search, Zap, LayoutGrid } from "lucide-react";
+import { ChevronDown, ExternalLink, Wrench, BookOpen, Sparkles, Church, Plane, Sun, Moon, Globe, Rocket, Landmark, ArrowRight, ChevronDownIcon, Heart, Bot, Store, CreditCard, Palette, Code, Megaphone, Cpu, PenTool, Layers, DollarSign, Users, Video, Briefcase, FileText, Search, Zap, LayoutGrid, Image, BookOpenCheck, Frame, ShoppingBag, Activity } from "lucide-react";
 import { SiGithub, SiX, SiLinkedin } from "react-icons/si";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
@@ -72,6 +72,34 @@ function ScaleInSection({ children, className = "", delay = 0 }: { children: Rea
 
 const tools = [
   {
+    name: "Adza.io",
+    description: "Adza displays ads that are highly relevant to your content. Contextual ads match the themes and topics of your website.",
+    link: "https://adza.io",
+    icon: Megaphone,
+    status: "SOLD" as const,
+  },
+  {
+    name: "ComingSoonKit",
+    description: "A comprehensive collection of over 150 customizable landing page templates designed to help you build anticipation and grow your audience before launching your product.",
+    link: "https://comingsoonkit.com",
+    icon: Rocket,
+    status: "SOLD" as const,
+  },
+  {
+    name: "Aicolors.co",
+    description: "AI-powered color palette generator for designers and developers.",
+    link: "https://aicolors.co",
+    icon: Palette,
+    status: "SOLD" as const,
+  },
+  {
+    name: "Stockbuddies.co",
+    description: "Motivational canvas artwork for entrepreneurs and investors.",
+    link: "https://stockbuddies.co",
+    icon: ShoppingBag,
+    status: "SOLD" as const,
+  },
+  {
     name: "GovBidLab",
     description: "Helping tech startups break into federal sales, win SBIR grants, and build the infrastructure to become the next govtech unicorn.",
     link: "https://govbidlab.com",
@@ -88,11 +116,48 @@ const tools = [
     status: "LIVE" as const,
   },
   {
+    name: "Karma.design",
+    description: "With more than 1,000 wireframe blocks and 1,200 UI components, our fully customizable kits simplify your workflow and improve your designs.",
+    link: "https://karma.design",
+    icon: Frame,
+    status: "LIVE" as const,
+  },
+  {
+    name: "MVPrecipes.com",
+    description: "Stop writing lines of code. Build and test your MVP effortlessly with no-code tools.",
+    link: "https://mvprecipes.com",
+    icon: BookOpenCheck,
+    status: "LIVE" as const,
+    note: "Update coming soon",
+  },
+  {
+    name: "NotionBrandingKit",
+    description: "Your complete blueprint to brand building — templates, guides, and frameworks inside Notion.",
+    link: "https://notionbrandingkit.com",
+    icon: LayoutGrid,
+    status: "LIVE" as const,
+    note: "Update coming soon",
+  },
+  {
+    name: "UEI Lookup Tool",
+    description: "Free UEI lookup tool for government contractors — part of the GovBidLab suite.",
+    link: "https://govbidlab.com/tools/uei-lookup",
+    icon: Search,
+    status: "LIVE" as const,
+  },
+  {
     name: "BrandingKit.io",
     description: "A SaaS design and marketing platform that helps founders build professional brand identities in 12 guided steps.",
     link: "https://brandingkit.io",
     icon: null,
     logoSrc: bkLogoPath,
+    status: "BUILDING" as const,
+  },
+  {
+    name: "TheCareRatings",
+    description: "Transparent ratings data on senior care facilities across America.",
+    link: "https://thecareratings.com",
+    icon: Activity,
     status: "BUILDING" as const,
   },
   {
@@ -102,6 +167,20 @@ const tools = [
     icon: null,
     logoSrc: lbpLogoPath,
     status: "PLANNING" as const,
+  },
+  {
+    name: "Svgmix.com",
+    description: "Collection of over 300,000+ logos and SVG assets for designers and developers.",
+    link: "https://svgmix.com",
+    icon: Image,
+    status: "DISCONTINUED" as const,
+  },
+  {
+    name: "InsightBible",
+    description: "AI-powered Bible app for personalized scripture study and insights.",
+    link: "#",
+    icon: BookOpen,
+    status: "DISCONTINUED" as const,
   },
 ];
 
@@ -373,11 +452,11 @@ export default function Home() {
               What I'm building.
             </h2>
             <p className="text-muted-foreground text-base md:text-lg mb-16 max-w-2xl" data-testid="tools-subtitle">
-              I've launched over 15 products — some acquired, some discontinued, a few that flopped. These are the ones that stuck.
+              I've launched over 15 products — some sold, some still growing, and a few that didn't make it. Here's the full portfolio.
             </p>
           </FadeInSection>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-3 gap-5">
             {tools.map((tool, index) => {
               const IconComponent = tool.icon;
               return (
@@ -405,11 +484,26 @@ export default function Home() {
                     <p className="text-muted-foreground text-sm leading-relaxed mb-5" data-testid={`tool-description-${index}`}>
                       {tool.description}
                     </p>
-                    <div className="mt-auto">
-                      <span className={`inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider ${tool.status === "LIVE" ? "text-emerald-500" : tool.status === "BUILDING" ? "text-amber-500" : "text-blue-400"}`} data-testid={`tool-status-${index}`}>
-                        <span className={`w-1.5 h-1.5 rounded-full ${tool.status === "LIVE" ? "bg-emerald-500" : tool.status === "BUILDING" ? "bg-amber-500" : "bg-blue-400"}`} />
+                    <div className="mt-auto flex items-center gap-3">
+                      <span className={`inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider ${
+                        tool.status === "SOLD" ? "text-purple-400" :
+                        tool.status === "LIVE" ? "text-emerald-500" :
+                        tool.status === "BUILDING" ? "text-amber-500" :
+                        tool.status === "PLANNING" ? "text-blue-400" :
+                        "text-red-400/70"
+                      }`} data-testid={`tool-status-${index}`}>
+                        <span className={`w-1.5 h-1.5 rounded-full ${
+                          tool.status === "SOLD" ? "bg-purple-400" :
+                          tool.status === "LIVE" ? "bg-emerald-500" :
+                          tool.status === "BUILDING" ? "bg-amber-500" :
+                          tool.status === "PLANNING" ? "bg-blue-400" :
+                          "bg-red-400/70"
+                        }`} />
                         {tool.status}
                       </span>
+                      {tool.note && (
+                        <span className="text-[10px] text-muted-foreground/50 italic">{tool.note}</span>
+                      )}
                     </div>
                   </a>
                 </ScaleInSection>
@@ -417,11 +511,6 @@ export default function Home() {
             })}
           </div>
 
-          <FadeInSection delay={0.5}>
-            <p className="text-muted-foreground/60 text-sm mt-10 text-center italic" data-testid="tools-failed-note">
-              Plus 10+ discontinued or acquired projects — including Adza (ad server, sold), Aicolors, Comingsoonkit, Kradle, Zippoffers, Domaingles, and more. Not every bet lands, but every one teaches.
-            </p>
-          </FadeInSection>
         </div>
       </section>
 
