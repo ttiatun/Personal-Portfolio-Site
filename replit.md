@@ -42,5 +42,31 @@ A personal website for tiatun.com with a Framer-quality editorial design. Featur
 - `server/routes.ts` - Contact form API route
 - `server/storage.ts` - In-memory storage for contact messages
 
+## SEO
+- `client/public/sitemap.xml` - Lists all section anchors with canonical https://tiatun.com/ base URL
+- `client/public/robots.txt` - Allows all crawlers, references sitemap
+- `client/index.html` includes `<link rel="canonical">` and `og:url` meta tag pointing to https://tiatun.com/
+- Vite copies `client/public/` contents to `dist/public/` during build, so both files are served in dev and production
+
+## Domain Configuration (tiatun.com)
+The app itself contains no redirects. If tiatun.com redirects to replit.com instead of serving the app, the issue is DNS/custom domain configuration on the Replit platform:
+
+### Troubleshooting Steps
+1. Go to the Replit deployment dashboard for this project
+2. Under "Custom Domains", verify tiatun.com is linked and shows a green/active status
+3. In your DNS provider (e.g., Namecheap, Cloudflare, GoDaddy):
+   - For apex domain (tiatun.com): Set an A record or ALIAS/ANAME pointing to the IP provided by Replit
+   - For www subdomain: Set a CNAME record pointing to the Replit target (shown in the deployment dashboard)
+4. If using Cloudflare, set the proxy status to "DNS only" (grey cloud) — Cloudflare's proxy can interfere with Replit's TLS
+5. Wait for DNS propagation (can take up to 48 hours, usually 15-30 minutes)
+6. Verify with: `dig tiatun.com` or `nslookup tiatun.com` to confirm DNS resolves to Replit's servers
+7. Ensure the app is deployed/published — the custom domain only works when the deployment is active
+
+### Common Causes of Redirect to replit.com
+- Custom domain not linked in deployment settings
+- DNS records not pointing to Replit's servers
+- Deployment is not active (needs re-publish)
+- Cloudflare proxy interference (if using Cloudflare)
+
 ## Running
 - `npm run dev` starts Express + Vite dev server on port 5000
