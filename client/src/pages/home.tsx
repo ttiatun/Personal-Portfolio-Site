@@ -14,6 +14,7 @@ import neLogoPath from "@assets/Favicon_1772885136769.png";
 import bkLogoPath from "@assets/BrandingKit_-_Black_Text_-_Edited_1772885189443.png";
 import lbpLogoPath from "@assets/liberiabillpay_icon.png";
 import ltdDevLogoPath from "@assets/Main_Logo_1775871418673.png";
+import holyVerseLogoPath from "@assets/Logo_1775871845111.png";
 import AuroraCanvas from "@/components/aurora-canvas";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -114,6 +115,14 @@ const tools = [
     link: "https://notionexperts.com",
     icon: null,
     logoSrc: neLogoPath,
+    status: "LIVE" as const,
+  },
+  {
+    name: "HolyVerse.org",
+    description: "A daily devotional app bringing you closer to God through daily scripture and reflection.",
+    link: "https://holyverse.org",
+    icon: null,
+    logoSrc: holyVerseLogoPath,
     status: "LIVE" as const,
   },
   {
