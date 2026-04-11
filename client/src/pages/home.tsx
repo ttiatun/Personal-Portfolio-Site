@@ -25,6 +25,7 @@ import comingSoonKitLogoPath from "@assets/Comingsookit_Logo_(1)_1775872488777.j
 import aiColorsLogoPath from "@assets/thumnail_1775872553507.png";
 import notionBrandingKitLogoPath from "@assets/Notion_Brandingkit_Logo_2_1775872657668.png";
 import adzaLogoPath from "@assets/fav_1775916993679.png";
+import liroLogoPath from "@assets/Undecided_Design_1775917084212.jpg";
 import AuroraCanvas from "@/components/aurora-canvas";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -105,6 +106,14 @@ const tools = [
     link: "https://aicolors.co",
     icon: null,
     logoSrc: aiColorsLogoPath,
+    status: "SOLD" as const,
+  },
+  {
+    name: "Liro.ai",
+    description: "A privacy-first, uncensored AI image generator built for creators who demand full creative freedom.",
+    link: "https://liro.ai",
+    icon: null,
+    logoSrc: liroLogoPath,
     status: "SOLD" as const,
   },
   {
