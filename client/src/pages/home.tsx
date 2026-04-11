@@ -371,7 +371,6 @@ export default function Home() {
           </a>
         </motion.div>
       </section>
-
       <section id="about" className="py-24 md:py-32 px-6" data-testid="about-section">
         <div className="max-w-3xl mx-auto">
           <FadeInSection>
@@ -443,7 +442,6 @@ export default function Home() {
           </FadeInSection>
         </div>
       </section>
-
       <section className="py-24 md:py-32 px-6" id="tools" data-testid="tools-section">
         <div className="max-w-5xl mx-auto">
           <FadeInSection>
@@ -451,9 +449,7 @@ export default function Home() {
             <h2 className="font-serif text-3xl md:text-4xl font-normal mb-6 tracking-tight leading-snug" data-testid="tools-title">
               What I'm building.
             </h2>
-            <p className="text-muted-foreground text-base md:text-lg mb-16 max-w-2xl" data-testid="tools-subtitle">
-              I've launched over 15 products — some sold, some still growing, and a few that didn't make it. Here's the full portfolio.
-            </p>
+            <p className="text-muted-foreground text-base md:text-lg mb-16 max-w-2xl" data-testid="tools-subtitle">I've launched over 60 products—some sold, some still growing, and a few that didn't make it. My most notable:</p>
           </FadeInSection>
 
           <div className="grid md:grid-cols-3 gap-5">
@@ -513,7 +509,6 @@ export default function Home() {
 
         </div>
       </section>
-
       <section id="free-tools" className="py-24 md:py-32 px-6" data-testid="free-tools-section">
         <div className="max-w-5xl mx-auto">
           <FadeInSection>
@@ -556,7 +551,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       <section className="py-24 md:py-32 px-6" id="books" data-testid="books-section">
         <div className="max-w-5xl mx-auto">
           <FadeInSection>
@@ -593,7 +587,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       <section id="skills" className="py-24 md:py-32 px-6" data-testid="skills-section">
         <div className="max-w-4xl mx-auto">
           <FadeInSection>
@@ -629,7 +622,6 @@ export default function Home() {
           </FadeInSection>
         </div>
       </section>
-
       <footer className="bg-[#0a0a0a] text-white" data-testid="footer">
         <div id="contact" className="px-6 pt-20 md:pt-28 pb-20" data-testid="contact-form-section">
           <div className="max-w-3xl mx-auto">
