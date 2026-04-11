@@ -14,7 +14,7 @@ import neLogoPath from "@assets/Favicon_1772885136769.png";
 import bkLogoPath from "@assets/BrandingKit_-_Black_Text_-_Edited_1772885189443.png";
 import lbpLogoPath from "@assets/liberiabillpay_icon.png";
 import ltdDevLogoPath from "@assets/Main_Logo_1775871418673.png";
-import holyVerseLogoPath from "@assets/Logo_1775871845111.png";
+import holyVerseLogoPath from "@assets/download_1775872108096.png";
 import careRatingsLogoPath from "@assets/favicon_icon_1775872047238.png";
 import AuroraCanvas from "@/components/aurora-canvas";
 
