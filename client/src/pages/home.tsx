@@ -19,6 +19,7 @@ import careRatingsLogoPath from "@assets/favicon_icon_1775872047238.png";
 import stockBuddiesLogoPath from "@assets/logo-removebg-preview_2_1775872170142.jpeg";
 import svgMixLogoPath from "@assets/svgmix_icon_1775872201572.png";
 import karmaLogoPath from "@assets/Logo_1775872294596.png";
+import mvpRecipesLogoPath from "@assets/icon_(1)_1775872317227.png";
 import AuroraCanvas from "@/components/aurora-canvas";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -142,7 +143,8 @@ const tools = [
     name: "MVPrecipes.com",
     description: "Stop writing lines of code. Build and test your MVP effortlessly with no-code tools.",
     link: "https://mvprecipes.com",
-    icon: BookOpenCheck,
+    icon: null,
+    logoSrc: mvpRecipesLogoPath,
     status: "LIVE" as const,
     note: "Update coming soon",
   },
