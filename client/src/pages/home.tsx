@@ -21,6 +21,7 @@ import svgMixLogoPath from "@assets/svgmix_icon_1775872201572.png";
 import karmaLogoPath from "@assets/Logo_1775872294596.png";
 import mvpRecipesLogoPath from "@assets/icon_(1)_1775872317227.png";
 import insightBibleLogoPath from "@assets/appstore_1775872429318.png";
+import comingSoonKitLogoPath from "@assets/Comingsookit_Logo_(1)_1775872488777.jpg";
 import AuroraCanvas from "@/components/aurora-canvas";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -90,7 +91,8 @@ const tools = [
     name: "ComingSoonKit",
     description: "A comprehensive collection of over 150 customizable landing page templates designed to help you build anticipation and grow your audience before launching your product.",
     link: "https://comingsoonkit.com",
-    icon: Rocket,
+    icon: null,
+    logoSrc: comingSoonKitLogoPath,
     status: "SOLD" as const,
   },
   {
