@@ -17,6 +17,7 @@ import ltdDevLogoPath from "@assets/Main_Logo_1775871418673.png";
 import holyVerseLogoPath from "@assets/download_1775872108096.png";
 import careRatingsLogoPath from "@assets/favicon_icon_1775872047238.png";
 import stockBuddiesLogoPath from "@assets/logo-removebg-preview_2_1775872170142.jpeg";
+import svgMixLogoPath from "@assets/svgmix_icon_1775872201572.png";
 import AuroraCanvas from "@/components/aurora-canvas";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -194,7 +195,8 @@ const tools = [
     name: "Svgmix.com",
     description: "Collection of over 300,000+ logos and SVG assets for designers and developers.",
     link: "https://svgmix.com",
-    icon: Image,
+    icon: null,
+    logoSrc: svgMixLogoPath,
     status: "DISCONTINUED" as const,
   },
   {
