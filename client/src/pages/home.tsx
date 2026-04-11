@@ -24,6 +24,7 @@ import insightBibleLogoPath from "@assets/appstore_1775872429318.png";
 import comingSoonKitLogoPath from "@assets/Comingsookit_Logo_(1)_1775872488777.jpg";
 import aiColorsLogoPath from "@assets/thumnail_1775872553507.png";
 import notionBrandingKitLogoPath from "@assets/Notion_Brandingkit_Logo_2_1775872657668.png";
+import adzaLogoPath from "@assets/fav_1775916993679.png";
 import AuroraCanvas from "@/components/aurora-canvas";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -86,7 +87,8 @@ const tools = [
     name: "Adza.io",
     description: "Adza displays ads that are highly relevant to your content. Contextual ads match the themes and topics of your website.",
     link: "https://adza.io",
-    icon: Megaphone,
+    icon: null,
+    logoSrc: adzaLogoPath,
     status: "SOLD" as const,
   },
   {
