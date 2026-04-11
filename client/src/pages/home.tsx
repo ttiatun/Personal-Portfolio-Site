@@ -18,6 +18,7 @@ import holyVerseLogoPath from "@assets/download_1775872108096.png";
 import careRatingsLogoPath from "@assets/favicon_icon_1775872047238.png";
 import stockBuddiesLogoPath from "@assets/logo-removebg-preview_2_1775872170142.jpeg";
 import svgMixLogoPath from "@assets/svgmix_icon_1775872201572.png";
+import karmaLogoPath from "@assets/Logo_1775872294596.png";
 import AuroraCanvas from "@/components/aurora-canvas";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -133,7 +134,8 @@ const tools = [
     name: "Karma.design",
     description: "With more than 1,000 wireframe blocks and 1,200 UI components, our fully customizable kits simplify your workflow and improve your designs.",
     link: "https://karma.design",
-    icon: Frame,
+    icon: null,
+    logoSrc: karmaLogoPath,
     status: "LIVE" as const,
   },
   {
