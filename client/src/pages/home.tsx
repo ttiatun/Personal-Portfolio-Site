@@ -20,6 +20,7 @@ import stockBuddiesLogoPath from "@assets/logo-removebg-preview_2_1775872170142.
 import svgMixLogoPath from "@assets/svgmix_icon_1775872201572.png";
 import karmaLogoPath from "@assets/Logo_1775872294596.png";
 import mvpRecipesLogoPath from "@assets/icon_(1)_1775872317227.png";
+import insightBibleLogoPath from "@assets/appstore_1775872429318.png";
 import AuroraCanvas from "@/components/aurora-canvas";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -207,8 +208,9 @@ const tools = [
     name: "InsightBible",
     description: "AI-powered Bible app for personalized scripture study and insights.",
     link: "#",
-    icon: BookOpen,
-    status: "DISCONTINUED" as const,
+    icon: null,
+    logoSrc: insightBibleLogoPath,
+    status: "PAUSED" as const,
   },
 ];
 
@@ -514,6 +516,7 @@ export default function Home() {
                         tool.status === "LIVE" ? "text-emerald-500" :
                         tool.status === "BUILDING" ? "text-amber-500" :
                         tool.status === "PLANNING" ? "text-blue-400" :
+                        tool.status === "PAUSED" ? "text-slate-400" :
                         "text-red-400/70"
                       }`} data-testid={`tool-status-${index}`}>
                         <span className={`w-1.5 h-1.5 rounded-full ${
@@ -521,6 +524,7 @@ export default function Home() {
                           tool.status === "LIVE" ? "bg-emerald-500" :
                           tool.status === "BUILDING" ? "bg-amber-500" :
                           tool.status === "PLANNING" ? "bg-blue-400" :
+                          tool.status === "PAUSED" ? "bg-slate-400" :
                           "bg-red-400/70"
                         }`} />
                         {tool.status}
