@@ -13,6 +13,7 @@ import gblLogoPath from "@assets/GBL_Logo_Crop_2_1772885036876.png";
 import neLogoPath from "@assets/Favicon_1772885136769.png";
 import bkLogoPath from "@assets/BrandingKit_-_Black_Text_-_Edited_1772885189443.png";
 import lbpLogoPath from "@assets/liberiabillpay_icon.png";
+import ltdDevLogoPath from "@assets/Main_Logo_1775871418673.png";
 import AuroraCanvas from "@/components/aurora-canvas";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -159,6 +160,14 @@ const tools = [
     link: "https://thecareratings.com",
     icon: Activity,
     status: "BUILDING" as const,
+  },
+  {
+    name: "ltd.dev",
+    description: "Get lifetime deals on early startup products, in exchange for beta testing and giving them feedback.",
+    link: "https://ltd.dev",
+    icon: null,
+    logoSrc: ltdDevLogoPath,
+    status: "PLANNING" as const,
   },
   {
     name: "LiberiaBillPay",
