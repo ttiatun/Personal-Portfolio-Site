@@ -15,6 +15,7 @@ import bkLogoPath from "@assets/BrandingKit_-_Black_Text_-_Edited_1772885189443.
 import lbpLogoPath from "@assets/liberiabillpay_icon.png";
 import ltdDevLogoPath from "@assets/Main_Logo_1775871418673.png";
 import holyVerseLogoPath from "@assets/Logo_1775871845111.png";
+import careRatingsLogoPath from "@assets/favicon_icon_1775872047238.png";
 import AuroraCanvas from "@/components/aurora-canvas";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -167,7 +168,8 @@ const tools = [
     name: "TheCareRatings",
     description: "Transparent ratings data on senior care facilities across America.",
     link: "https://thecareratings.com",
-    icon: Activity,
+    icon: null,
+    logoSrc: careRatingsLogoPath,
     status: "BUILDING" as const,
   },
   {
