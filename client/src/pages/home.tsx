@@ -22,6 +22,7 @@ import karmaLogoPath from "@assets/Logo_1775872294596.png";
 import mvpRecipesLogoPath from "@assets/icon_(1)_1775872317227.png";
 import insightBibleLogoPath from "@assets/appstore_1775872429318.png";
 import comingSoonKitLogoPath from "@assets/Comingsookit_Logo_(1)_1775872488777.jpg";
+import aiColorsLogoPath from "@assets/thumnail_1775872553507.png";
 import AuroraCanvas from "@/components/aurora-canvas";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -99,7 +100,8 @@ const tools = [
     name: "Aicolors.co",
     description: "AI-powered color palette generator for designers and developers.",
     link: "https://aicolors.co",
-    icon: Palette,
+    icon: null,
+    logoSrc: aiColorsLogoPath,
     status: "SOLD" as const,
   },
   {
