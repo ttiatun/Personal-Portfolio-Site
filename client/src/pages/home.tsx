@@ -16,6 +16,7 @@ import lbpLogoPath from "@assets/liberiabillpay_icon.png";
 import ltdDevLogoPath from "@assets/Main_Logo_1775871418673.png";
 import holyVerseLogoPath from "@assets/download_1775872108096.png";
 import careRatingsLogoPath from "@assets/favicon_icon_1775872047238.png";
+import stockBuddiesLogoPath from "@assets/logo-removebg-preview_2_1775872170142.jpeg";
 import AuroraCanvas from "@/components/aurora-canvas";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -99,7 +100,8 @@ const tools = [
     name: "Stockbuddies.co",
     description: "Motivational canvas artwork for entrepreneurs and investors.",
     link: "https://stockbuddies.co",
-    icon: ShoppingBag,
+    icon: null,
+    logoSrc: stockBuddiesLogoPath,
     status: "SOLD" as const,
   },
   {
