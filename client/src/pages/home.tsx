@@ -23,6 +23,7 @@ import mvpRecipesLogoPath from "@assets/icon_(1)_1775872317227.png";
 import insightBibleLogoPath from "@assets/appstore_1775872429318.png";
 import comingSoonKitLogoPath from "@assets/Comingsookit_Logo_(1)_1775872488777.jpg";
 import aiColorsLogoPath from "@assets/thumnail_1775872553507.png";
+import notionBrandingKitLogoPath from "@assets/Notion_Brandingkit_Logo_2_1775872657668.png";
 import AuroraCanvas from "@/components/aurora-canvas";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -157,7 +158,8 @@ const tools = [
     name: "NotionBrandingKit",
     description: "Your complete blueprint to brand building — templates, guides, and frameworks inside Notion.",
     link: "https://notionbrandingkit.com",
-    icon: LayoutGrid,
+    icon: null,
+    logoSrc: notionBrandingKitLogoPath,
     status: "LIVE" as const,
     note: "Update coming soon",
   },
