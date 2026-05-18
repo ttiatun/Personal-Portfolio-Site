@@ -4,6 +4,7 @@ import path from "path";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 
 export default defineConfig({
+  cacheDir: path.resolve(import.meta.dirname, "node_modules", ".vite"),
   plugins: [
     react(),
     runtimeErrorOverlay(),
@@ -34,6 +35,7 @@ export default defineConfig({
   server: {
     fs: {
       strict: true,
+      allow: [path.resolve(import.meta.dirname)],
       deny: ["**/.*"],
     },
   },

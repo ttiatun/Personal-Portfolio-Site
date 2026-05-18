@@ -36,8 +36,14 @@ export class MemStorage implements IStorage {
     return user;
   }
 
-  async insertContactMessage(message: InsertContactMessage): Promise<ContactMessage> {
-    const contactMessage: ContactMessage = { ...message, id: this.contactIdCounter++ };
+  async insertContactMessage(
+    message: InsertContactMessage,
+  ): Promise<ContactMessage> {
+    const contactMessage: ContactMessage = {
+      ...message,
+      budget: message.budget ?? "",
+      id: this.contactIdCounter++,
+    };
     this.contactMessages.push(contactMessage);
     return contactMessage;
   }
