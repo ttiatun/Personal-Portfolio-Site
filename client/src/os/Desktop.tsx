@@ -105,12 +105,30 @@ function Shell() {
   const [booted, setBooted] = useState(() => sessionStorage.getItem("os-booted") === "1");
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") os.setStart(false);
-      if (e.key === "Meta" || (e.ctrlKey && e.key === "Escape")) os.setStart();
+    // The Windows/Cmd key toggles Start only when tapped alone, so shortcuts
+    // like Cmd+C or Win+Tab are left alone. Typing in inputs is ignored.
+    let metaAlone = false;
+    const typing = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      return !!t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const onDown = (e: KeyboardEvent) => {
+      if (e.key === "Meta") { metaAlone = !e.repeat || metaAlone; return; }
+      metaAlone = false;
+      if (e.key !== "Escape") return;
+      if (e.ctrlKey) { if (!typing(e)) os.setStart(); }
+      else os.setStart(false);
+    };
+    const onUp = (e: KeyboardEvent) => {
+      if (e.key === "Meta" && metaAlone && !typing(e)) os.setStart();
+      if (e.key === "Meta") metaAlone = false;
+    };
+    window.addEventListener("keydown", onDown);
+    window.addEventListener("keyup", onUp);
+    return () => {
+      window.removeEventListener("keydown", onDown);
+      window.removeEventListener("keyup", onUp);
+    };
   }, [os]);
 
   return (
