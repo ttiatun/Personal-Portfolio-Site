@@ -17,6 +17,7 @@ export interface Project {
   tagline: string;
   url?: string; // live site; opens inside the Browser window
   repo?: string; // GitHub "owner/name"
+  prs?: number; // merged pull requests, shown in GitHub
   stack: string[];
   status: ProjectStatus;
   framework?: string; // shown in the Vercel view
@@ -26,7 +27,7 @@ export interface Project {
 
 export const profile = {
   name: "Tiatun",
-  title: "Full-stack Product Engineer · Web & Mobile Apps",
+  title: "Self-taught Full-stack Developer · Web & Mobile Apps",
   location: "United States", // DEMO
   email: "hello@tiatun.com", // DEMO
   website: "https://tiatun.com",
@@ -50,6 +51,8 @@ export const projects: Project[] = [
     name: "The Care Ratings",
     tagline: "Compare 87,000+ nursing homes, home health, hospice and assisted living providers using CMS and state inspection data",
     url: "https://thecareratings.com",
+    repo: "Watch-Digital/careratings",
+    prs: 313,
     stack: ["Astro", "TypeScript", "Neon Postgres", "Stripe", "Umami", "Cloudflare"],
     status: "live",
     framework: "Astro",
@@ -59,10 +62,12 @@ export const projects: Project[] = [
   {
     id: "govconferences",
     name: "GovConferences + GovBidLab",
-    tagline: "Government-contracting events marketplace and GovCon data tools (SAM.gov, USAspending, GSA, SBIR)",
+    tagline: "Government-contracting events marketplace (sister site govbidlab.com) with a Stripe advertiser portal and SAM.gov, USAspending and SBIR data",
     url: "https://govconferences.com",
-    stack: ["TypeScript", "Node.js", "Neon Postgres", "Cloudflare"],
-    status: "live",
+    repo: "Watch-Digital/GovConferences",
+    prs: 100,
+    stack: ["TypeScript", "Node.js", "Neon Postgres", "Stripe", "Cloudflare"],
+    status: "building",
     framework: "Node.js",
     lastDeploy: "1d ago", // DEMO
     branch: "main",
@@ -77,6 +82,24 @@ export const projects: Project[] = [
     framework: "Next.js",
     lastDeploy: "3d ago", // DEMO
     branch: "main",
+  },
+  {
+    id: "cbbf-slides",
+    name: "CBBF Slides",
+    tagline: "Church presentation app (a ProPresenter alternative) with countdowns and a calendar, used every Sunday",
+    stack: ["Vercel", "Neon Postgres", "TypeScript"],
+    status: "live",
+    framework: "Next.js", // DEMO: confirm framework
+    lastDeploy: "this week",
+    branch: "main",
+  },
+  {
+    id: "karma",
+    name: "Karma.design",
+    tagline: "Figma UI kits: 1,000+ wireframe blocks and 1,200+ components",
+    url: "https://karma.design",
+    stack: ["Figma", "Design systems"],
+    status: "live",
   },
   {
     id: "govcon-data",

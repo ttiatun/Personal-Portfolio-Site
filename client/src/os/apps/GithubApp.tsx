@@ -78,8 +78,7 @@ jobs:
               <p className="opacity-70 mt-2 text-[12.5px]">{p.tagline}</p>
               <div className="flex items-center gap-4 mt-3 text-[12px] opacity-70">
                 <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-[#3178c6]" />TypeScript</span>
-                <span className="flex items-center gap-1"><Star size={12} />0</span>
-                <span className="flex items-center gap-1"><GitFork size={12} />0</span>
+                {p.prs ? <span className="flex items-center gap-1"><GitFork size={12} />{p.prs}+ PRs</span> : <span className="flex items-center gap-1"><Star size={12} />—</span>}
               </div>
             </div>
           ))}
