@@ -1,11 +1,22 @@
 import { useMemo, useState } from "react";
-import { Search, Power, FileText, Sparkles } from "lucide-react";
-import { APPS, AppIcon } from "./apps";
+import { Search, Power, FileText, Sparkles, ChevronDown, ChevronRight, Download, Settings } from "lucide-react";
+import { APPS, AppIcon, type AppDef } from "./apps";
 import { useOS } from "./store";
 import { profile, projects, resume, linkedin } from "./data/portfolio";
 
 // Favorites first, then other live work.
-const RECOMMENDED = [...projects.filter((p) => p.favorite), ...projects.filter((p) => !p.favorite && p.status !== "soon")].slice(0, 4);
+const RECOMMENDED = [...projects.filter((p) => p.favorite), ...projects.filter((p) => !p.favorite && p.status !== "soon")];
+const PINNED_PREVIEW = 12;
+const RECOMMENDED_PREVIEW = 6;
+
+// "All" apps grouped by what they show about me, like category folders.
+const GROUPS: { name: string; ids: string[] }[] = [
+  { name: "About me", ids: ["about", "projects", "linkedin", "design"] },
+  { name: "Build with AI", ids: ["claude", "ai", "github", "browser"] },
+  { name: "Cloud & hosting", ids: ["vercel", "aws", "cloudflare", "railway"] },
+  { name: "Data & growth", ids: ["neon", "upstash", "analytics", "ahrefs"] },
+];
+const byId = (id: string) => APPS.find((a) => a.id === id);
 const RESUME_SKILLS = Object.entries(resume.skills).flatMap(([group, list]) => list.map((name) => ({ name, group })));
 const SKILLS = [
   ...RESUME_SKILLS,
@@ -17,6 +28,8 @@ const SKILLS = [
 export default function StartMenu() {
   const os = useOS();
   const [q, setQ] = useState("");
+  const [allPinned, setAllPinned] = useState(false);
+  const [allRecent, setAllRecent] = useState(false);
 
   const results = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -98,27 +111,58 @@ export default function StartMenu() {
         <div className="px-6 sm:px-8 py-4 flex-1 overflow-auto">
           <div className="flex items-center justify-between">
             <div className="os-start-label">Pinned</div>
+            <button className="os-start-more" onClick={() => setAllPinned((v) => !v)}>
+              {allPinned ? "Show less" : "Show all"} <ChevronDown size={13} className={allPinned ? "rotate-180" : ""} />
+            </button>
           </div>
-          <div className="grid grid-cols-4 sm:grid-cols-6 gap-1 mt-3">
-            {APPS.map((a) => (
+          <div className="grid grid-cols-4 sm:grid-cols-6 gap-1 mt-2">
+            {(allPinned ? APPS : APPS.slice(0, PINNED_PREVIEW)).map((a) => (
               <button key={a.id} className="os-start-tile" onClick={() => os.open(a.id)}>
-                <AppIcon app={a} size={36} />
+                <AppIcon app={a} size={32} />
                 <span className="truncate w-full">{a.name}</span>
               </button>
             ))}
           </div>
-          <div className="os-start-label mt-6">Recommended</div>
-          <div className="grid sm:grid-cols-2 gap-1 mt-2">
-            {RECOMMENDED.map((p) => (
+
+          <div className="flex items-center justify-between mt-5">
+            <div className="os-start-label">Recommended</div>
+            <button className="os-start-more" onClick={() => setAllRecent((v) => !v)}>
+              {allRecent ? "Show less" : "Show all"} <ChevronRight size={13} className={allRecent ? "rotate-90" : ""} />
+            </button>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-1 mt-2">
+            {(allRecent ? RECOMMENDED : RECOMMENDED.slice(0, RECOMMENDED_PREVIEW)).map((p) => (
               <button key={p.id} className="os-start-row" onClick={() => openProject(p.id)}>
-                <span className="os-appicon" style={{ width: 32, height: 32, borderRadius: 8, background: "linear-gradient(135deg,#f59e0b,#f97316)" }}>
-                  <FileText size={16} />
+                <span className="os-appicon" style={{ width: 28, height: 28, borderRadius: 7, background: p.favorite ? "linear-gradient(135deg,#f59e0b,#f97316)" : "linear-gradient(135deg,#3b82f6,#6366f1)" }}>
+                  <FileText size={14} />
                 </span>
                 <span className="text-left min-w-0">
-                  <span className="block text-[13px] truncate">{p.name}</span>
+                  <span className="block text-[12.5px] truncate">{p.name}</span>
                   <span className="block text-[11px] opacity-60 truncate">{p.tagline}</span>
                 </span>
               </button>
+            ))}
+          </div>
+
+          <div className="flex items-center justify-between mt-5">
+            <div className="os-start-label">All</div>
+            <span className="os-start-more !cursor-default">View: Category</span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2">
+            {GROUPS.map((g) => (
+              <div key={g.name} className="os-start-group">
+                <div className="os-start-group-icons">
+                  {g.ids
+                    .map(byId)
+                    .filter((a): a is AppDef => Boolean(a))
+                    .map((a) => (
+                      <button key={a.id} title={a.name} aria-label={a.name} onClick={() => os.open(a.id)}>
+                        <AppIcon app={a} size={26} />
+                      </button>
+                    ))}
+                </div>
+                <div className="text-[11.5px] text-center truncate">{g.name}</div>
+              </div>
             ))}
           </div>
         </div>
@@ -129,9 +173,20 @@ export default function StartMenu() {
           <span className="os-avatar">{profile.avatar ? <img src={profile.avatar} alt="" /> : profile.name[0]}</span>
           <span className="text-[13px]">{profile.name}</span>
         </button>
-        <a className="os-tray-btn" href="/classic" title="Classic site" aria-label="Open classic site">
-          <Power size={16} />
-        </a>
+        <div className="flex items-center gap-1">
+          <button className="os-tray-btn" title="Resume" aria-label="Open resume" onClick={() => os.open("about")}>
+            <FileText size={16} />
+          </button>
+          <a className="os-tray-btn" href={profile.resumePdf} download title="Download resume (PDF)" aria-label="Download resume PDF">
+            <Download size={16} />
+          </a>
+          <button className="os-tray-btn" title="Settings" aria-label="Open settings" onClick={() => os.open("settings")}>
+            <Settings size={16} />
+          </button>
+          <a className="os-tray-btn" href="/classic" title="Classic site" aria-label="Open classic site">
+            <Power size={16} />
+          </a>
+        </div>
       </div>
     </div>
   );
