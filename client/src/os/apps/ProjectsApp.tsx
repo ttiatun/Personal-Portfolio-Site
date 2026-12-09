@@ -10,10 +10,10 @@ const statusColor: Record<ProjectStatus, string> = { live: "#16a34a", building: 
 export default function ProjectsApp({ args }: AppProps) {
   const os = useOS();
   const [sel, setSel] = useState<string>(args?.focus ?? projects[0].id);
-  // The window is single-instance, so re-opening it only updates args.
+  // The window is single-instance; each open passes a new args object, so re-picking the same project re-selects it.
   useEffect(() => {
     if (args?.focus) setSel(args.focus);
-  }, [args?.focus]);
+  }, [args]);
   const p = projects.find((x) => x.id === sel) ?? projects[0];
 
   return (
