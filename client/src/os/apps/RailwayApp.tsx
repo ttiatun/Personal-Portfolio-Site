@@ -4,7 +4,7 @@ import { railway } from "../data/portfolio";
 import { DemoBadge } from "./ui";
 
 const iconFor = (name: string) =>
-  name === "Postgres" ? <SiPostgresql color="#4169e1" /> : name === "Redis" ? <SiRedis color="#dc382d" /> : <SiNodedotjs color="#5fa04e" />;
+  name === "Postgres" ? <SiPostgresql color="#4169e1" /> : name === "Valkey" ? <SiRedis color="#dc382d" /> : <SiNodedotjs color="#5fa04e" />;
 
 export default function RailwayApp() {
   const [sel, setSel] = useState<string | null>(null);
@@ -60,6 +60,14 @@ export default function RailwayApp() {
             ))}
           </aside>
         )}
+        <div className="relative px-8 pb-8 max-w-[700px] mx-auto">
+          <div className="text-[12px] opacity-50 mb-2">Other self-hosted projects</div>
+          <div className="flex flex-wrap gap-2">
+            {railway.others.map((o) => (
+              <span key={o} className="px-2.5 py-1 rounded-full border border-white/15 text-[12px]">{o}</span>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );

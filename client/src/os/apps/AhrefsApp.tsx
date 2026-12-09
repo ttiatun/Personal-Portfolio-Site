@@ -22,15 +22,15 @@ export default function AhrefsApp() {
             <Search size={15} className="opacity-50" /> {ahrefs.target}
           </div>
           <button className="h-10 px-4 rounded bg-[#ff8800] text-white font-semibold">Search</button>
-          <DemoBadge />
+          <span className="text-[11px] opacity-60 whitespace-nowrap">keyword table: <DemoBadge /></span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 border border-black/10 rounded p-4">
           {[
             ["DR", ahrefs.dr],
-            ["Backlinks", fmt(ahrefs.backlinks)],
-            ["Ref. domains", fmt(ahrefs.refDomains)],
             ["Organic keywords", fmt(ahrefs.organicKeywords)],
-            ["Organic traffic", fmt(ahrefs.organicTraffic)],
+            ["Top 3 positions", ahrefs.top3],
+            ["Organic traffic / mo", fmt(ahrefs.organicTraffic)],
+            ["Traffic value / mo", ahrefs.trafficValue],
           ].map(([k, v]) => (
             <div key={k as string}>
               <div className="text-[12px] text-black/55">{k}</div>
@@ -39,7 +39,7 @@ export default function AhrefsApp() {
           ))}
         </div>
         <div className="border border-black/10 rounded p-4">
-          <div className="font-semibold mb-2">Domain Rating · 18 months</div>
+          <div className="font-semibold mb-2">Domain Rating trend <span className="font-normal text-[12px] opacity-50">(illustrative)</span></div>
           <div className="text-[#ff8800]"><Sparkline data={growth} color="#ff8800" height={80} /></div>
         </div>
         <div className="border border-black/10 rounded overflow-x-auto">

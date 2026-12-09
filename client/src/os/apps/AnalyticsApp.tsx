@@ -24,7 +24,7 @@ export default function AnalyticsApp() {
             </button>
           ))}
         </div>
-        <span className="ml-auto"><DemoBadge /></span>
+        <span className="ml-auto text-[11px] opacity-60">chart & referrers: <DemoBadge /></span>
       </header>
       <div className="p-4 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center gap-2">
@@ -38,19 +38,19 @@ export default function AnalyticsApp() {
               {x.name}
             </button>
           ))}
-          <span className="ml-auto opacity-60 text-[12px]">Last 24 days</span>
+          <span className="ml-auto opacity-60 text-[12px]">Source: {analytics.source}</span>
         </div>
         <div className={`grid grid-cols-2 sm:grid-cols-4 gap-3 ${ga ? "" : ""}`}>
           {[
-            [ga ? "Users" : "Visitors", fmt(s.visitors), "+18%"],
-            [ga ? "Views" : "Views", fmt(s.pageviews), "+22%"],
-            [ga ? "Bounce rate" : "Bounce rate", `${s.bounce}%`, "-4%"],
-            [ga ? "Avg. engagement" : "Visit duration", s.avg, "+9%"],
+            [ga ? "Users (2026)" : "Visitors (2026)", s.visitors.toLocaleString(), ""],
+            ["Pageviews (2026)", s.pageviews.toLocaleString(), ""],
+            ["Last 30 days", s.last30.toLocaleString(), "visitors"],
+            [ga ? "Avg. engagement" : "Visit duration", s.avg, ""],
           ].map(([k, v, d]) => (
             <div key={k} className={`rounded-lg p-4 ${ga ? "bg-white border border-black/10" : "border border-black/10"}`}>
               <div className="text-[12px] opacity-60">{k}</div>
               <div className="text-[26px] font-semibold mt-1 tabular-nums">{v}</div>
-              <div className={`text-[12px] mt-0.5 ${d.startsWith("-") ? "text-emerald-600" : "text-emerald-600"}`}>{d}</div>
+              <div className="text-[12px] mt-0.5 opacity-60">{d}</div>
             </div>
           ))}
         </div>
