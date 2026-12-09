@@ -2,7 +2,6 @@ import { useState } from "react";
 import { SiAmazonwebservices } from "react-icons/si";
 import { Search, Bell, HelpCircle, Settings, RefreshCw, ChevronDown } from "lucide-react";
 import { aws } from "../data/portfolio";
-import { DemoBadge } from "./ui";
 
 const NAV = ["EC2 Dashboard", "Instances", "Images", "Elastic Block Store", "Security Groups", "Load Balancers", "Auto Scaling"];
 
@@ -44,7 +43,7 @@ export default function AwsApp() {
           <div className="bg-white rounded-xl shadow-sm border border-black/10">
             <div className="flex items-center gap-2 px-4 py-3">
               <h2 className="text-[17px] font-bold" style={{ fontFamily: "inherit" }}>Instances <span className="font-normal opacity-60">({aws.instances.length})</span></h2>
-              <DemoBadge />
+              <span className="text-[11px] px-1.5 py-0.5 rounded border border-current opacity-50 uppercase tracking-wider">skills demo</span>
               <div className="ml-auto flex gap-2">
                 <button className="h-8 px-3 rounded-full border-2 border-[#0972d3] text-[#0972d3] font-bold"><RefreshCw size={13} /></button>
                 <button className="h-8 px-3 rounded-full border-2 border-[#0972d3] text-[#0972d3] font-bold hidden sm:block">Instance state</button>
