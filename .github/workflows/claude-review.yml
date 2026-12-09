@@ -39,8 +39,8 @@ jobs:
       (github.event_name == 'issue_comment' && github.event.sender.type != 'Bot' && github.event.issue.pull_request &&
         github.event.issue.state == 'open' && startsWith(github.event.comment.body, '@claude review') &&
         contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association))
-    runs-on: blacksmith-2vcpu-ubuntu-2404
-    # Blacksmith runner. The cost limit: 20 minutes at $0.004 is $0.08 a review.
+    # GitHub-hosted runner, from the account's included Actions minutes. The cost limit: at most 20 minutes a review.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     # One review at a time per pull request. A new request waits; it never stops a review that is running.
     concurrency:
