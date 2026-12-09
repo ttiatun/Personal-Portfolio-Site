@@ -34,7 +34,9 @@ export default function VercelApp() {
         </div>
         <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
           {list.map((p) => {
-            const host = p.url ? p.url.replace(/^https?:\/\//, "") : `${p.id}.vercel.app`;
+            const host = p.url ? p.url.replace(/^https?:\/\//, "") : "No public URL yet";
+            // A project with a public URL is deployed, even if the product itself is still being built.
+            const deploy = p.url ? "ready" : p.status === "building" ? "building" : "soon";
             return (
               <div key={p.id} className="rounded-lg border border-white/12 bg-[#0a0a0a] p-4 hover:border-white/30 transition-colors">
                 <div className="flex items-start gap-3">
@@ -59,8 +61,8 @@ export default function VercelApp() {
                 </div>
                 <div className="flex items-center justify-between mt-4">
                   <span className="flex items-center gap-1.5 text-[12px]">
-                    <span className={`w-2 h-2 rounded-full ${p.status === "live" ? "bg-[#50e3c2]" : p.status === "building" ? "bg-[#f5a623]" : "bg-white/40"}`} />{" "}
-                    {p.status === "live" ? "Ready" : p.status === "building" ? "Building" : "Coming soon"} · {p.framework}
+                    <span className={`w-2 h-2 rounded-full ${deploy === "ready" ? "bg-[#50e3c2]" : deploy === "building" ? "bg-[#f5a623]" : "bg-white/40"}`} />{" "}
+                    {deploy === "ready" ? "Ready" : deploy === "building" ? "Building" : "Coming soon"} · {p.framework}
                   </span>
                   <button
                     disabled={!p.url}
