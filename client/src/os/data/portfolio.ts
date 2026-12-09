@@ -28,15 +28,16 @@ export interface Project {
 export const profile = {
   name: "Tiatun",
   title: "Self-taught Full-stack Developer · Web & Mobile Apps",
-  location: "United States", // DEMO
+  location: "Atlanta, GA · Open to hybrid or remote",
   email: "hello@tiatun.com", // DEMO
   website: "https://tiatun.com",
-  linkedin: "https://www.linkedin.com/in/", // TODO: add your profile slug
+  linkedin: "https://www.linkedin.com/in/tiatun/",
   github: "https://github.com/ttiatun",
-  avatar: "", // e.g. "/me.jpg" in client/public
+  avatar: "/me.jpg", // placeholder cropped from LinkedIn; replace with a full-res photo
   resumePdf: "", // e.g. "/Tiatun-Resume.pdf" in client/public
   summary:
     "Full-stack product engineer who has launched more than 60 web products. I build and run data-heavy TypeScript apps end to end: React, Next.js and Astro on the frontend; Node and Postgres on the backend; Vercel, Railway, Neon and Cloudflare in production. My current platform, The Care Ratings, turns federal and state inspection data on 87,000+ care providers into ratings families can use, and reached 47,000+ visitors in 2026 through organic search alone. I ship fast with AI-assisted development (Claude Code) and care about clean data models, reliable pipelines and products people actually use.",
+  education: [{ school: "Iowa State University", detail: "Business · 2014 – 2018" }],
   openTo: ["Software Engineer", "Application Developer", "Mobile App Developer", "Full-stack Engineer"],
 };
 
@@ -136,14 +137,27 @@ export const projects: Project[] = [
 /* ───────────── per-app demo data ───────────── */
 
 export const aws = {
+  // Real account snapshot (read-only). Account ID, IPs, keys and billing intentionally left out.
   region: "us-east-1",
   instances: [
-    { id: "i-0a1b2c3d4e5f", name: "api-prod", type: "t3.medium", state: "running", az: "us-east-1a", ip: "10.0.1.24", checks: "2/2" }, // DEMO
-    { id: "i-0f9e8d7c6b5a", name: "worker-queue", type: "t3.small", state: "running", az: "us-east-1b", ip: "10.0.2.11", checks: "2/2" }, // DEMO
-    { id: "i-0123abcd4567", name: "staging", type: "t3.micro", state: "stopped", az: "us-east-1a", ip: "-", checks: "-" }, // DEMO
+    {
+      id: "govbidlab-proxy",
+      name: "GovBidLab-sam-gov-proxy",
+      type: "t2.micro",
+      state: "running",
+      region: "us-east-1",
+      platform: "Linux",
+      since: "Feb 2026",
+      role: "Proxies the SAM.gov API for GovConferences and GovBidLab, so the apps get a stable, rate-limited endpoint for federal opportunity data.",
+    },
   ],
-  services: ["EC2", "S3", "Lambda", "RDS", "CloudFront", "Route 53", "IAM", "CloudWatch", "SES"],
-  buckets: ["assets-prod", "user-uploads", "db-backups"], // DEMO
+  services: ["EC2", "S3", "SES"],
+  buckets: [
+    { name: "govbidlab-logos", use: "Organizer and agency logos for GovConferences" },
+    { name: "notionexperts-uploads", use: "User uploads for NotionExperts" },
+    { name: "ltdstorage1", use: "General file storage" },
+  ],
+  ses: "Transactional email (sign-ups, claims, notifications)",
 };
 
 export const github = {
@@ -257,14 +271,15 @@ export const design = {
 };
 
 export const linkedin = {
-  headline: "Full-stack Product Engineer · Founder of The Care Ratings",
-  connections: "500+", // DEMO
+  headline: "Self-taught Full-stack Developer · Lead engineer of The Care Ratings and GovConferences",
+  connections: "500+",
   about: profile.summary,
   experience: [
-    { role: "Founder & Engineer", org: "The Care Ratings", period: "Present", detail: "National care-ratings platform covering 87,000+ providers; 47,000+ visitors in 2026 with zero paid ads. ETL pipelines that ingest and version CMS and state licensing data into a ~110-table Postgres schema; verified owner-claim flow (SMS and postcard) and Stripe-backed premium plans; 594 ranking keywords and Domain Rating 33." },
-    { role: "Founder & Engineer", org: "GovConferences + GovBidLab", period: "Present", detail: "GovCon events marketplace with organizer claims, reviews and saved searches. Integrated SAM.gov, USAspending, GSA and SBIR data into one searchable Postgres model; built self-serve advertising and a referral newsletter." },
-    { role: "Independent product builder", org: "60+ launched web products", period: "Earlier", detail: "Marketplaces, SaaS and design tools including NotionExperts.com, Karma.design and MVPrecipes.com." },
-  ], // TODO: dates from LinkedIn
+    { role: "Founder and Lead Engineer", org: "The Care Ratings", period: "Feb 2026 – Present", detail: "National care-ratings platform covering 87,000+ providers; 47,000+ visitors in 2026 with zero paid ads. ETL pipelines that ingest and version CMS and state licensing data into a ~110-table Postgres schema; verified owner-claim flow (SMS and postcard) and Stripe-backed premium plans; 594 ranking keywords and Domain Rating 33." },
+    { role: "Founder and Lead Engineer", org: "GovConferences (formerly GovBidLab)", period: "Dec 2025 – Present", detail: "GovCon events marketplace with organizer claims, reviews and saved searches. Integrated SAM.gov, USAspending, GSA and SBIR data into one searchable Postgres model, with an AWS EC2 proxy for the SAM.gov API; built self-serve advertising and a referral newsletter." },
+    { role: "Co-founder and Lead Engineer", org: "Insight Bible Inc.", period: "Apr 2023 – Jan 2026", detail: "AI/NLP Bible study app: search, study tools and language features built on natural-language processing." },
+    { role: "Founder and Lead Engineer", org: "ADZA.io", period: "Oct 2015 – Dec 2018", detail: "Built and ran an ad server: campaign serving, targeting and reporting." },
+  ],
   skills: ["TypeScript", "React", "Next.js", "Astro", "Node.js", "PostgreSQL", "ETL pipelines", "Vercel", "Railway", "Cloudflare", "Stripe", "Technical SEO"],
 };
 

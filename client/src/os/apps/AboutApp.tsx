@@ -93,6 +93,15 @@ export default function AboutApp() {
             ))}
           </div>
         </Section>
+
+        <Section title="Education">
+          {profile.education.map((ed) => (
+            <div key={ed.school} className="text-[14px]">
+              <span className="font-semibold">{ed.school}</span>
+              {ed.detail && <span className="text-black/60"> · {ed.detail}</span>}
+            </div>
+          ))}
+        </Section>
       </div>
     </div>
   );

@@ -36,14 +36,14 @@ export default function AwsApp() {
           ))}
           <div className="px-4 font-bold text-[14px] mt-4 mb-1">S3 buckets</div>
           {aws.buckets.map((b) => (
-            <div key={b} className="px-4 py-1 text-[#0972d3]">{b}</div>
+            <div key={b.name} className="px-4 py-1 text-[#0972d3] truncate">{b.name}</div>
           ))}
         </aside>
         <main className="flex-1 overflow-auto p-4 space-y-4">
           <div className="bg-white rounded-xl shadow-sm border border-black/10">
             <div className="flex items-center gap-2 px-4 py-3">
               <h2 className="text-[17px] font-bold" style={{ fontFamily: "inherit" }}>Instances <span className="font-normal opacity-60">({aws.instances.length})</span></h2>
-              <span className="text-[11px] px-1.5 py-0.5 rounded border border-current opacity-50 uppercase tracking-wider">skills demo</span>
+              <span className="text-[11px] px-1.5 py-0.5 rounded border border-current opacity-50 uppercase tracking-wider">live account · read-only</span>
               <div className="ml-auto flex gap-2">
                 <button className="h-8 px-3 rounded-full border-2 border-[#0972d3] text-[#0972d3] font-bold"><RefreshCw size={13} /></button>
                 <button className="h-8 px-3 rounded-full border-2 border-[#0972d3] text-[#0972d3] font-bold hidden sm:block">Instance state</button>
@@ -54,7 +54,7 @@ export default function AwsApp() {
               <table className="app-table">
                 <thead>
                   <tr className="bg-[#fafafa]">
-                    <th></th><th>Name</th><th>Instance ID</th><th>State</th><th>Type</th><th>Status check</th><th>AZ</th><th>Private IP</th>
+                    <th></th><th>Name</th><th>State</th><th>Type</th><th>Platform</th><th>Region</th><th>Running since</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -62,16 +62,15 @@ export default function AwsApp() {
                     <tr key={i.id} onClick={() => setSel(i.id)} className={`cursor-pointer ${sel === i.id ? "bg-[#f2f8fd]" : "hover:bg-black/[0.02]"}`}>
                       <td><input type="radio" readOnly checked={sel === i.id} /></td>
                       <td className="text-[#0972d3]">{i.name}</td>
-                      <td>{i.id}</td>
                       <td>
                         <span className={`flex items-center gap-1.5 ${i.state === "running" ? "text-[#037f0c]" : "text-[#5f6b7a]"}`}>
                           <span className={`w-2 h-2 rounded-full ${i.state === "running" ? "bg-[#037f0c]" : "bg-[#8d99a8]"}`} /> {i.state === "running" ? "Running" : "Stopped"}
                         </span>
                       </td>
                       <td>{i.type}</td>
-                      <td>{i.checks === "2/2" ? <span className="text-[#037f0c]">2/2 checks passed</span> : "–"}</td>
-                      <td>{i.az}</td>
-                      <td>{i.ip}</td>
+                      <td>{i.platform}</td>
+                      <td>{i.region}</td>
+                      <td>{i.since}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -79,7 +78,8 @@ export default function AwsApp() {
             </div>
           </div>
           <div className="bg-white rounded-xl shadow-sm border border-black/10 p-4">
-            <div className="font-bold text-[15px]">Instance: {inst.id} ({inst.name})</div>
+            <div className="font-bold text-[15px]">Instance: {inst.name}</div>
+            <p className="mt-1 text-[13px] text-[#414d5c]">{inst.role}</p>
             <div className="flex gap-5 mt-3 border-b border-black/10 text-[13px] overflow-x-auto">
               {["Details", "Status and alarms", "Monitoring", "Security", "Networking", "Storage", "Tags"].map((t, i) => (
                 <span key={t} className={`pb-2 whitespace-nowrap ${i === 0 ? "border-b-2 border-[#0972d3] text-[#0972d3] font-bold" : ""}`}>{t}</span>
@@ -88,17 +88,32 @@ export default function AwsApp() {
             <div className="grid sm:grid-cols-3 gap-4 mt-4">
               {[
                 ["Instance type", inst.type],
-                ["Availability Zone", inst.az],
-                ["Private IPv4", inst.ip],
-                ["Platform", "Ubuntu 24.04 LTS"],
-                ["AMI", "ami-0e86e20dae9224db8"],
-                ["Managed by", "Terraform · GitHub Actions"],
+                ["Region", inst.region],
+                ["Platform", inst.platform],
+                ["Running since", inst.since],
+                ["Used by", "GovConferences · GovBidLab"],
+                ["Email", "Amazon SES"],
               ].map(([k, v]) => (
                 <div key={k}>
                   <div className="text-[12px] text-[#5f6b7a]">{k}</div>
                   <div className="mt-0.5">{v}</div>
                 </div>
               ))}
+            </div>
+          </div>
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="bg-white rounded-xl shadow-sm border border-black/10 p-4">
+              <div className="font-bold text-[15px]">S3 buckets <span className="font-normal opacity-60">({aws.buckets.length})</span></div>
+              {aws.buckets.map((b) => (
+                <div key={b.name} className="mt-3">
+                  <div className="text-[#0972d3]">{b.name}</div>
+                  <div className="text-[12px] text-[#5f6b7a]">{b.use}</div>
+                </div>
+              ))}
+            </div>
+            <div className="bg-white rounded-xl shadow-sm border border-black/10 p-4">
+              <div className="font-bold text-[15px]">Amazon SES</div>
+              <p className="mt-3">{aws.ses}</p>
             </div>
           </div>
         </main>
