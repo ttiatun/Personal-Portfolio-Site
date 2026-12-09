@@ -59,7 +59,7 @@ export default function Window({ win }: { win: Win }) {
   };
 
   const style = win.maximized
-    ? { left: 0, top: 0, width: "100%", height: `calc(100% - ${TASKBAR_H}px)`, zIndex: win.z }
+    ? { left: 0, top: 0, width: "100%", height: "calc(100% - var(--tb-h))", zIndex: win.z }
     : { left: win.x, top: win.y, width: win.w, height: win.h, zIndex: win.z };
 
   return (

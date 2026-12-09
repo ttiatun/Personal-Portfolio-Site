@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronRight, Folder, ArrowLeft, ArrowRight, ArrowUp, RotateCw, Search, Home, Star, HardDrive, ExternalLink } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { projects, type ProjectStatus } from "../data/portfolio";
@@ -10,6 +10,10 @@ const statusColor: Record<ProjectStatus, string> = { live: "#16a34a", building: 
 export default function ProjectsApp({ args }: AppProps) {
   const os = useOS();
   const [sel, setSel] = useState<string>(args?.focus ?? projects[0].id);
+  // The window is single-instance, so re-opening it only updates args.
+  useEffect(() => {
+    if (args?.focus) setSel(args.focus);
+  }, [args?.focus]);
   const p = projects.find((x) => x.id === sel) ?? projects[0];
 
   return (
