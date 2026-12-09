@@ -231,7 +231,7 @@
 }
 .os-tb-left {
   flex: 1 1 0;
-  min-width: 0;
+  min-width: max-content;
   display: flex;
   align-items: center;
   padding-left: 6px;
@@ -275,7 +275,7 @@
   scrollbar-width: none;
   padding: 0 4px;
   flex: 0 1 auto;
-  max-width: calc(100% - 120px);
+  min-width: 0;
 }
 .os-taskbar-center::-webkit-scrollbar {
   display: none;
@@ -364,7 +364,8 @@
 }
 .os-tray {
   flex: 1 1 0;
-  min-width: 0;
+  /* Never narrower than its icons, so it can't spill over the app row; the center shrinks and scrolls instead. */
+  min-width: max-content;
   display: flex;
   align-items: center;
   justify-content: flex-end;
