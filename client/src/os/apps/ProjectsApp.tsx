@@ -37,7 +37,8 @@ export default function ProjectsApp({ args }: AppProps) {
     const s = q.trim().toLowerCase();
     return projects.filter(current.filter).filter((p) => !s || (p.name + " " + p.tagline + " " + p.stack.join(" ")).toLowerCase().includes(s));
   }, [current, q]);
-  const p = projects.find((x) => x.id === sel) ?? projects[0];
+  // Follow the filter: if the selected project is hidden, show the first visible one instead.
+  const p = list.find((x) => x.id === sel) ?? list[0];
   const open = (x: Project) => x.url && os.open("browser", { url: x.url }, x.name);
 
   return (
@@ -87,7 +88,7 @@ export default function ProjectsApp({ args }: AppProps) {
               key={x.id}
               onClick={() => setSel(x.id)}
               onDoubleClick={() => open(x)}
-              className={`relative flex flex-col items-center gap-1 p-2 rounded border ${sel === x.id ? "bg-blue-100/70 border-blue-200" : "border-transparent hover:bg-black/5"}`}
+              className={`relative flex flex-col items-center gap-1 p-2 rounded border ${p?.id === x.id ? "bg-blue-100/70 border-blue-200" : "border-transparent hover:bg-black/5"}`}
             >
               <FolderIcon size={56} muted={x.status === "soon"} />
               {x.favorite && <Star size={14} className="absolute top-2 right-3 text-amber-500 fill-amber-400" />}
@@ -96,6 +97,7 @@ export default function ProjectsApp({ args }: AppProps) {
             </button>
           ))}
         </main>
+        {p && (
         <aside className="hidden md:flex w-64 border-l border-black/5 p-4 flex-col gap-3 overflow-auto">
           <div className="mx-auto"><FolderIcon size={72} muted={p.status === "soon"} /></div>
           <div>
@@ -133,8 +135,10 @@ export default function ProjectsApp({ args }: AppProps) {
             )}
           </div>
         </aside>
+        )}
       </div>
       {/* Below md the details pane is hidden, so give touch users a one-tap way to open the selected project. */}
+      {p && (
       <div className="md:hidden flex items-center gap-2 px-3 py-2 border-t border-black/5 bg-white">
         <span className="w-2 h-2 rounded-full flex-none" style={{ background: statusColor[p.status] }} />
         <div className="min-w-0 flex-1">
@@ -149,6 +153,7 @@ export default function ProjectsApp({ args }: AppProps) {
           <span className="text-[12px] opacity-60 flex-none">{statusLabel[p.status]}</span>
         )}
       </div>
+      )}
       <div className="h-6 px-3 hidden md:flex items-center text-[11.5px] opacity-60 border-t border-black/5">{list.length} items · {current.label}</div>
     </div>
   );
