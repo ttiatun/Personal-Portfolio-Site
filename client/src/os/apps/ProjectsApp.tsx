@@ -28,6 +28,7 @@ export default function ProjectsApp({ args }: AppProps) {
     if (args?.focus) {
       setSel(args.focus);
       setView("all");
+      setQ(""); // a leftover search could hide the project that was asked for
     }
     if (args?.view) setView(args.view as View);
   }, [args]);
