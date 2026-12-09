@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { SiClaude, SiOpenai, SiGooglegemini } from "react-icons/si";
+import { SiClaude, SiOpenai, SiGooglegemini, SiElevenlabs } from "react-icons/si";
 import { MousePointer2, Sparkles } from "lucide-react";
 import { aiTools } from "../data/portfolio";
 
@@ -9,6 +9,7 @@ const ICONS: Record<string, ReactNode> = {
   chatgpt: <SiOpenai color="#10a37f" />,
   antigravity: <SiGooglegemini color="#4285f4" />,
   cursor: <MousePointer2 size={18} />,
+  elevenlabs: <SiElevenlabs />,
 };
 
 export default function AiToolsApp() {

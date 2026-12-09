@@ -399,7 +399,7 @@ export const resume = {
     Data: ["PostgreSQL (Neon, Railway)", "Schema design", "ETL pipelines (CMS, SAM.gov, USAspending, GSA, SBIR)", "Redis/Valkey", "Elasticsearch", "pgvector"],
     "Cloud & DevOps": ["Vercel", "AWS (EC2, S3, SES, SNS)", "Railway", "Cloudflare", "GitHub Actions", "Docker services", "Temporal"],
     Design: ["Figma", "Affinity", "Blender", "DaVinci Resolve", "Brand identity", "UI kits & design systems"],
-    "AI tools": ["Claude Code (Anthropic)", "OpenAI Codex", "Cursor", "Google Antigravity", "ChatGPT", "AI content agents"],
+    "AI tools": ["Claude Code (Anthropic)", "OpenAI Codex", "Cursor", "Google Antigravity", "ChatGPT", "ElevenLabs", "AI content agents"],
     "Automation": ["Business process automation", "Temporal workflows", "Postiz", "Chatwoot", "Formbricks", "Webhooks & SNS events", "Scheduled ETL jobs"],
     Growth: ["Umami", "Google Analytics", "Ahrefs", "Technical SEO"],
   } as Record<string, string[]>,
@@ -506,6 +506,7 @@ export const aiTools = {
     { id: "cursor", name: "Cursor", maker: "Anysphere", use: "In-editor edits and quick iterations on UI." },
     { id: "antigravity", name: "Antigravity", maker: "Google", use: "Agent-first IDE for exploring and prototyping with Gemini." },
     { id: "chatgpt", name: "ChatGPT", maker: "OpenAI", use: "Research, copy drafts and brainstorming." },
+    { id: "elevenlabs", name: "ElevenLabs", maker: "ElevenLabs", use: "Voiceovers, sound effects and AI image work, including exploring my logo and vectorizing it with Recraft." },
   ],
   workflow: ["Frame the business problem", "Design the data model and system", "Delegate the build to agents", "Review, test and ship", "Automate the repeatable parts"],
 };
