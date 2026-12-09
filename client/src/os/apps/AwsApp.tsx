@@ -92,7 +92,7 @@ export default function AwsApp() {
                 ["Platform", inst.platform],
                 ["Running since", inst.since],
                 ["Used by", "GovConferences · GovBidLab"],
-                ["Email", "Amazon SES"],
+                ["Email", "Amazon SES · SNS events"],
               ].map(([k, v]) => (
                 <div key={k}>
                   <div className="text-[12px] text-[#5f6b7a]">{k}</div>
@@ -113,7 +113,25 @@ export default function AwsApp() {
             </div>
             <div className="bg-white rounded-xl shadow-sm border border-black/10 p-4">
               <div className="font-bold text-[15px]">Amazon SES</div>
-              <p className="mt-3">{aws.ses}</p>
+              <p className="mt-2 text-[#414d5c]">{aws.ses.use}</p>
+              <div className="grid grid-cols-2 gap-3 mt-3">
+                <div>
+                  <div className="text-[12px] text-[#5f6b7a]">Verified domains</div>
+                  <div className="mt-0.5 font-bold">{aws.ses.domains}</div>
+                </div>
+                <div>
+                  <div className="text-[12px] text-[#5f6b7a]">Account</div>
+                  <div className="mt-0.5 text-[#037f0c]">{aws.ses.production ? "Production access" : "Sandbox"}</div>
+                </div>
+              </div>
+            </div>
+            <div className="bg-white rounded-xl shadow-sm border border-black/10 p-4 md:col-span-2">
+              <div className="font-bold text-[15px]">Amazon SNS</div>
+              <p className="mt-2 text-[#414d5c]">{aws.sns.use}</p>
+              <div className="mt-3">
+                <div className="text-[12px] text-[#5f6b7a]">Topics</div>
+                <div className="mt-0.5 font-bold">{aws.sns.topics}</div>
+              </div>
             </div>
           </div>
         </main>

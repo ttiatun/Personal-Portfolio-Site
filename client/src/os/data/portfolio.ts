@@ -29,7 +29,7 @@ export interface Project {
 
 export const profile = {
   name: "Tiatun",
-  title: "Full-stack Developer & Product Designer · Web & Mobile Apps",
+  title: "Founder · Solution Architect · Automation Expert · Full-stack Developer & Designer",
   location: "Atlanta, GA · Open to hybrid or remote",
   email: "emailme@tiatun.com",
   website: "https://tiatun.com",
@@ -38,9 +38,9 @@ export const profile = {
   avatar: "/me.jpg", // placeholder cropped from LinkedIn; replace with a full-res photo
   resumePdf: "/Tiatun-Resume.pdf", // regenerate with: npm run resume:pdf
   summary:
-    "Self-taught full-stack developer and product designer who has launched more than 60 web products. I design the brand and the interface, then build and run the app end to end: React, Next.js and Astro on the frontend; Node and Postgres on the backend; Vercel, Railway, Neon, Cloudflare and AWS in production. My current platform, The Care Ratings, turns federal and state inspection data on 87,000+ care providers into ratings families can use, and reached 47,000+ visitors in 2026 through organic search alone. Before code, I spent a decade in sales and account management, so I build with the customer in mind. I ship fast with AI-assisted development (Claude Code) and care about clean data models, reliable pipelines and interfaces people enjoy using.",
+    "Founder and solution-driven builder. I start with the business problem, design the system that solves it, then build and run it end to end. I have launched more than 60 web products, including The Care Ratings, which turns federal and state inspection data on 87,000+ care providers into ratings families use (47,000+ visitors in 2026 from organic search alone), and GovConferences, a government-contracting events platform. I architect data pipelines and cloud infrastructure across Vercel, AWS, Cloudflare, Railway and Neon, and I automate business processes with self-hosted workflow, support, survey and analytics stacks. I design the brand and interface myself, and I direct AI coding agents (Claude Code, OpenAI Codex, Cursor, Google Antigravity) to ship production code fast. A decade in sales and account management means I build with the customer and the revenue model in mind.",
   education: [{ school: "Iowa State University", detail: "B.S. Business Management · 2014 – 2018" }],
-  openTo: ["Software Engineer", "Full-stack Engineer", "Product Engineer", "UI / Product Designer"],
+  openTo: ["Solutions Architect", "Founding Engineer", "Automation / AI Engineer", "Product Engineer", "Full-stack Engineer"],
 };
 
 /** Desktop wallpaper. Leave empty to use the built-in gradient. */
@@ -99,6 +99,35 @@ export const projects: Project[] = [
     branch: "main",
   },
   {
+    id: "pop-or-choose-christ",
+    name: "Pop the Balloon or Choose Christ",
+    tagline: "Faith-based interactive game",
+    url: "https://pop-or-choose-christ.vercel.app",
+    stack: ["Vercel"],
+    status: "live",
+    framework: "Other",
+    branch: "main",
+  },
+  {
+    id: "holyverse-gray-zone",
+    name: "HolyVerse: Gray Zone",
+    tagline: "Faith app in the HolyVerse family",
+    url: "https://holyverse-gray-zone.vercel.app",
+    stack: ["Vercel"],
+    status: "live",
+    framework: "Other",
+    branch: "main",
+  },
+  {
+    id: "jubilee",
+    name: "Jubilee",
+    tagline: "In development",
+    stack: ["Vercel"],
+    status: "building",
+    framework: "Other",
+    branch: "main",
+  },
+  {
     id: "govcon-data",
     name: "GovCon Data",
     tagline: "Federal-contractor intelligence: company enrichment, spending, contract expirations and forecasts", // TODO: confirm if this is Fedossier
@@ -142,6 +171,7 @@ export const projects: Project[] = [
     tagline: "SaaS that walks founders through a professional brand identity in 12 guided steps (on hold)",
     stack: ["Next.js", "Neon Postgres", "CI database"],
     status: "soon",
+    framework: "Next.js",
     kind: "design",
   },
   { id: "givingsync", name: "GivingSync", tagline: "Coming soon", stack: [], status: "soon" },
@@ -169,13 +199,21 @@ export const aws = {
       role: "Proxies the SAM.gov API for GovConferences and GovBidLab, so the apps get a stable, rate-limited endpoint for federal opportunity data.",
     },
   ],
-  services: ["EC2", "S3", "SES"],
+  services: ["EC2", "S3", "SES", "SNS"],
   buckets: [
     { name: "govcon-logos-****", use: "Organizer and agency logos for GovConferences" },
     { name: "app-uploads-****", use: "User uploads for NotionExperts" },
     { name: "file-storage-****", use: "General file storage" },
   ],
-  ses: "Transactional email (sign-ups, claims, notifications)",
+  ses: {
+    use: "Transactional email for sign-ups, claims and notifications",
+    domains: 12, // verified sending domains (names kept private)
+    production: true,
+  },
+  sns: {
+    topics: 3,
+    use: "Event notifications delivered to app webhooks over HTTPS (e.g. SES bounce and complaint events)",
+  },
 };
 
 export const github = {
@@ -214,14 +252,42 @@ export const upstash = {
 };
 
 export const railway = {
-  project: "umami-analytics",
-  services: [
-    { name: "Umami", kind: "service", status: "Online", detail: "Self-hosted analytics" },
-    { name: "Postiz", kind: "service", status: "Online", detail: "Social scheduler + Temporal" },
-    { name: "Postgres", kind: "database", status: "Online", detail: "Analytics data" },
-    { name: "Valkey", kind: "database", status: "Online", detail: "Cache" },
+  // Real Railway workspace (read-only snapshot). Self-hosted business automation stack.
+  projects: [
+    {
+      name: "Postiz automation",
+      purpose: "Schedules and publishes social posts for every brand from one queue, with durable workflows.",
+      services: [
+        { name: "Postiz", kind: "app", detail: "Social media scheduler" },
+        { name: "Temporal server", kind: "app", detail: "Durable workflow engine" },
+        { name: "Temporal UI", kind: "app", detail: "Workflow dashboard" },
+        { name: "Elasticsearch", kind: "db", detail: "Workflow visibility search" },
+        { name: "Postgres", kind: "db", detail: "App data" },
+        { name: "Temporal Postgres", kind: "db", detail: "Workflow history" },
+        { name: "Redis", kind: "db", detail: "Queues and cache" },
+      ],
+    },
+    {
+      name: "Chatwoot",
+      purpose: "Shared support inbox for website chat, so customer questions land in one place.",
+      services: [
+        { name: "Chatwoot", kind: "app", detail: "Customer support desk" },
+        { name: "Postgres", kind: "db", detail: "Conversations" },
+        { name: "Valkey", kind: "db", detail: "Jobs and cache" },
+      ],
+    },
+    {
+      name: "Umami Analytics",
+      purpose: "Privacy-friendly, self-hosted analytics across all my sites.",
+      services: [
+        { name: "Umami", kind: "app", detail: "Web analytics" },
+        { name: "Postgres", kind: "db", detail: "Events" },
+        { name: "Valkey", kind: "db", detail: "Cache" },
+      ],
+    },
+    { name: "Formbricks", purpose: "Self-hosted surveys and feedback forms for product research.", services: [{ name: "Formbricks", kind: "app", detail: "Surveys" }] },
+    { name: "Classroom-GPT", purpose: "AI teaching assistant experiment.", services: [{ name: "Classroom-GPT", kind: "app", detail: "AI app" }] },
   ],
-  others: ["Chatwoot support desk", "Formbricks surveys", "Elasticsearch", "Temporal cluster", "Classroom-GPT"],
 };
 
 export const analytics = {
@@ -331,13 +397,15 @@ export const resume = {
     Frontend: ["React", "Next.js", "Astro", "Vite", "Tailwind CSS", "shadcn/Radix UI", "Framer Motion", "TanStack Query"],
     Backend: ["Node.js", "Express", "REST APIs", "Auth & sessions", "Drizzle ORM", "Stripe webhooks", "SMS & email delivery", "Rate limiting"],
     Data: ["PostgreSQL (Neon, Railway)", "Schema design", "ETL pipelines (CMS, SAM.gov, USAspending, GSA, SBIR)", "Redis/Valkey", "Elasticsearch", "pgvector"],
-    "Cloud & DevOps": ["Vercel", "AWS (EC2, S3, SES)", "Railway", "Cloudflare", "GitHub Actions", "Docker services", "Temporal"],
+    "Cloud & DevOps": ["Vercel", "AWS (EC2, S3, SES, SNS)", "Railway", "Cloudflare", "GitHub Actions", "Docker services", "Temporal"],
     Design: ["Figma", "Affinity", "Blender", "DaVinci Resolve", "Brand identity", "UI kits & design systems"],
-    "AI & Growth": ["Claude Code", "AI content agents", "Umami", "Google Analytics", "Ahrefs", "Technical SEO"],
+    "AI tools": ["Claude Code (Anthropic)", "OpenAI Codex", "Cursor", "Google Antigravity", "ChatGPT", "AI content agents"],
+    "Automation": ["Business process automation", "Temporal workflows", "Postiz", "Chatwoot", "Formbricks", "Webhooks & SNS events", "Scheduled ETL jobs"],
+    Growth: ["Umami", "Google Analytics", "Ahrefs", "Technical SEO"],
   } as Record<string, string[]>,
   experience: [
     {
-      role: "Founder & Full-stack Developer",
+      role: "Founder & Solution Architect",
       org: "The Care Ratings",
       period: "Feb 2026 – Present",
       bullets: [
@@ -348,7 +416,7 @@ export const resume = {
       ],
     },
     {
-      role: "Founder & Full-stack Developer",
+      role: "Founder & Solution Architect",
       org: "GovConferences (formerly GovBidLab)",
       period: "Dec 2025 – Present",
       bullets: [
@@ -426,4 +494,18 @@ export const claudeCode = {
     { kind: "tool", text: "Bash  git push -u origin feat/dialysis-card" },
     { kind: "reply", text: "Opened PR #57 “Dialysis facilities card”. CI is running." },
   ] as { kind: "prompt" | "tool" | "out" | "reply"; text: string }[],
+};
+
+/** AI tools I direct to design, build and ship. */
+export const aiTools = {
+  intro:
+    "Code is now written with AI agents. My job is to frame the problem, design the system and review every change, then let the right agent do the typing. I pick the tool per task and switch freely.",
+  tools: [
+    { id: "claude", name: "Claude Code", maker: "Anthropic", use: "My main agent: multi-file features, refactors, PR reviews and the CI review gate on this repo." },
+    { id: "codex", name: "Codex", maker: "OpenAI", use: "Parallel cloud tasks and a second-opinion code review on pull requests." },
+    { id: "cursor", name: "Cursor", maker: "Anysphere", use: "In-editor edits and quick iterations on UI." },
+    { id: "antigravity", name: "Antigravity", maker: "Google", use: "Agent-first IDE for exploring and prototyping with Gemini." },
+    { id: "chatgpt", name: "ChatGPT", maker: "OpenAI", use: "Research, copy drafts and brainstorming." },
+  ],
+  workflow: ["Frame the business problem", "Design the data model and system", "Delegate the build to agents", "Review, test and ship", "Automate the repeatable parts"],
 };

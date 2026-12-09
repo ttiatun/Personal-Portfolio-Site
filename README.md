@@ -25,11 +25,11 @@ Every app in the taskbar is a tool I use to build and ship products. Open one to
 
 ## Who I am
 
-I'm Tiatun, a **self-taught full-stack developer** based in Atlanta. I've launched more than 60 web products and sold five of them. Today I build and run data-heavy TypeScript apps end to end: React, Next.js and Astro on the front end, Node and Postgres on the back end, and Vercel, Railway, Neon and Cloudflare in production.
+I'm Tiatun, a **founder and solution architect** based in Atlanta. I start with the business problem, design the system that solves it, then build and run it end to end. I've launched more than 60 web products. I architect data pipelines and cloud infrastructure on Vercel, AWS, Cloudflare, Railway and Neon, automate business processes with self-hosted workflow, support and analytics stacks, and design the brand and interface myself. I direct AI coding agents (Claude Code, OpenAI Codex, Cursor, Google Antigravity) to ship production code fast.
 
 My current platform, [The Care Ratings](https://thecareratings.com), turns federal and state inspection data on 87,000+ care providers into ratings families can use. It reached 47,000+ visitors in 2026 through organic search alone.
 
-I'm looking for a full-stack, application or product engineering role, hybrid or remote.
+I'm looking for a solutions architect, founding engineer, automation or product engineering role, hybrid or remote.
 
 ## Why a desktop?
 
@@ -146,10 +146,10 @@ All content is in [`client/src/os/data/portfolio.ts`](client/src/os/data/portfol
 ```ts
 export const profile = {
   name: "Tiatun",
-  title: "Self-taught Full-stack Developer · Web & Mobile Apps",
+  title: "Founder · Solution Architect · Automation Expert · Full-stack Developer & Designer",
   website: "https://tiatun.com",
   avatar: "/me.jpg",          // files in client/public
-  resumePdf: "",              // e.g. "/Tiatun-Resume.pdf"
+  resumePdf: "/Tiatun-Resume.pdf", // regenerate with npm run resume:pdf
   // ...
 };
 

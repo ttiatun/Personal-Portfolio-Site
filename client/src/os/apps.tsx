@@ -10,12 +10,14 @@ import {
   SiLinkedin,
   SiGoogleanalytics,
 } from "react-icons/si";
+import { Sparkles } from "lucide-react";
 import { FolderIcon, ResumeIcon, GlobeIcon, GearIcon, PaletteIcon, NeonGlyph, AhrefsGlyph } from "./icons";
 
 import AboutApp from "./apps/AboutApp";
 import VercelApp from "./apps/VercelApp";
 import AwsApp from "./apps/AwsApp";
 import ClaudeApp from "./apps/ClaudeApp";
+import AiToolsApp from "./apps/AiToolsApp";
 import GithubApp from "./apps/GithubApp";
 import NeonApp from "./apps/NeonApp";
 import UpstashApp from "./apps/UpstashApp";
@@ -35,6 +37,7 @@ export type AppId =
   | "vercel"
   | "aws"
   | "claude"
+  | "ai"
   | "github"
   | "neon"
   | "upstash"
@@ -115,7 +118,7 @@ export const APPS: AppDef[] = [
     chrome: "dark",
     pinned: true,
     desktop: true,
-    description: "EC2, S3 and services I run",
+    description: "EC2, S3, SES and SNS I run",
   },
   {
     id: "claude",
@@ -128,6 +131,17 @@ export const APPS: AppDef[] = [
     pinned: true,
     desktop: true,
     description: "How I build with an AI pair programmer",
+  },
+  {
+    id: "ai",
+    name: "AI Tools",
+    tile: "linear-gradient(135deg,#7c3aed,#2563eb)",
+    glyph: <Sparkles size="54%" color="#fff" />,
+    component: AiToolsApp,
+    size: { w: 820, h: 560 },
+    chrome: "dark",
+    desktop: true,
+    description: "Claude Code, Codex, Cursor, Antigravity and how I use them",
   },
   {
     id: "github",
@@ -173,7 +187,7 @@ export const APPS: AppDef[] = [
     size: { w: 960, h: 600 },
     chrome: "dark",
     pinned: true,
-    description: "Backend services and databases",
+    description: "Self-hosted business automation: workflows, support, surveys, analytics",
   },
   {
     id: "analytics",

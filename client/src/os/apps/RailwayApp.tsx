@@ -1,74 +1,76 @@
 import { useState } from "react";
-import { SiRailway, SiPostgresql, SiRedis, SiNodedotjs } from "react-icons/si";
+import { SiRailway, SiPostgresql, SiRedis, SiElasticsearch } from "react-icons/si";
+import { Workflow } from "lucide-react";
 import { railway } from "../data/portfolio";
-import { DemoBadge } from "./ui";
 
-const iconFor = (name: string) =>
-  name === "Postgres" ? <SiPostgresql color="#4169e1" /> : name === "Valkey" ? <SiRedis color="#dc382d" /> : <SiNodedotjs color="#5fa04e" />;
+type Service = (typeof railway.projects)[number]["services"][number];
+
+const iconFor = (s: Service) =>
+  /postgres/i.test(s.name) ? <SiPostgresql color="#4169e1" /> :
+  /redis|valkey/i.test(s.name) ? <SiRedis color="#dc382d" /> :
+  /elastic/i.test(s.name) ? <SiElasticsearch color="#00bfb3" /> :
+  <Workflow size={15} className="text-[#c69bf2]" />;
 
 export default function RailwayApp() {
-  const [sel, setSel] = useState<string | null>(null);
-  const services = railway.services.filter((s) => s.kind === "service");
-  const dbs = railway.services.filter((s) => s.kind === "database");
-  const active = railway.services.find((s) => s.name === sel);
+  const [pi, setPi] = useState(0);
+  const proj = railway.projects[pi];
+  const apps = proj.services.filter((s) => s.kind === "app");
+  const dbs = proj.services.filter((s) => s.kind === "db");
   return (
     <div className="h-full flex flex-col bg-[#13111c] text-[#e5e3ee] text-[13px]">
       <header className="flex items-center gap-3 px-4 h-12 border-b border-white/10 flex-none">
         <SiRailway size={18} />
         <span className="opacity-40">/</span>
-        <span className="font-medium">{railway.project}</span>
+        <span className="font-medium truncate">{proj.name}</span>
         <span className="text-[11px] px-2 py-0.5 rounded bg-[#853bce]/30 text-[#c69bf2]">production</span>
-        <span className="ml-auto"><DemoBadge /></span>
+        <span className="ml-auto text-[11px] px-1.5 py-0.5 rounded border border-current opacity-50 uppercase tracking-wider hidden sm:inline">live workspace · read-only</span>
       </header>
-      <div className="flex-1 relative overflow-auto" style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1px)", backgroundSize: "18px 18px" }}>
-        <div className="relative grid grid-cols-2 gap-x-8 gap-y-16 p-8 sm:px-16 max-w-[700px] mx-auto pt-12">
-          {[...services, ...dbs].map((s) => (
-            <button
-              key={s.name}
-              onClick={() => setSel(s.name)}
-              className={`text-left rounded-xl border bg-[#1c1a27] p-4 shadow-lg transition-colors ${sel === s.name ? "border-[#853bce]" : "border-white/10 hover:border-white/25"}`}
-            >
-              <div className="flex items-center gap-2 text-[15px] font-semibold">
-                {iconFor(s.name)} {s.name}
-              </div>
-              <div className="opacity-60 text-[12px] mt-1">{s.detail}</div>
-              <div className="flex items-center gap-1.5 mt-3 text-[12px] text-[#4ade80]">
-                <span className="w-2 h-2 rounded-full bg-[#4ade80]" /> {s.status}
-              </div>
-            </button>
-          ))}
-        </div>
-        {active && (
-          <aside className="absolute top-0 right-0 bottom-0 w-full sm:w-80 bg-[#1c1a27] border-l border-white/10 p-4 overflow-auto">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 font-semibold text-[15px]">{iconFor(active.name)} {active.name}</div>
-              <button onClick={() => setSel(null)} className="opacity-60 hover:opacity-100">✕</button>
-            </div>
-            <div className="flex gap-4 mt-3 border-b border-white/10 text-[12.5px]">
-              {["Deployments", "Variables", "Metrics", "Settings"].map((t, i) => (
-                <span key={t} className={`pb-2 ${i === 0 ? "border-b-2 border-white" : "opacity-60"}`}>{t}</span>
-              ))}
-            </div>
-            {["Active", "Removed", "Removed"].map((st, i) => (
-              <div key={i} className="mt-3 rounded-lg border border-white/10 p-3">
-                <div className="flex items-center justify-between text-[12px]">
-                  <span className={st === "Active" ? "text-[#4ade80]" : "opacity-50"}>{st}</span>
-                  <span className="opacity-50">{i === 0 ? "12 min ago" : `${i * 2} days ago`}</span>
-                </div>
-                <div className="mt-1 text-[12.5px]">{["feat: background jobs", "fix: retry policy", "chore: bump deps"][i]}</div>
-              </div>
-            ))}
-          </aside>
-        )}
-        <div className="relative px-8 pb-8 max-w-[700px] mx-auto">
-          <div className="text-[12px] opacity-50 mb-2">Other self-hosted projects</div>
-          <div className="flex flex-wrap gap-2">
-            {railway.others.map((o) => (
-              <span key={o} className="px-2.5 py-1 rounded-full border border-white/15 text-[12px]">{o}</span>
+      <nav aria-label="Railway projects" className="flex gap-1 px-3 py-2 border-b border-white/10 overflow-x-auto flex-none">
+        {railway.projects.map((p, i) => (
+          <button
+            key={p.name}
+            onClick={() => setPi(i)}
+            className={`px-3 py-1 rounded-md whitespace-nowrap ${i === pi ? "bg-white/10 text-white" : "opacity-60 hover:opacity-100"}`}
+          >
+            {p.name}
+          </button>
+        ))}
+      </nav>
+      <div className="flex-1 overflow-auto" style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1px)", backgroundSize: "18px 18px" }}>
+        <div className="max-w-[760px] mx-auto p-6 sm:p-8">
+          <p className="opacity-80 max-w-xl">{proj.purpose}</p>
+          <div className="text-[11px] uppercase tracking-wider opacity-50 mt-6 mb-2">Services</div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {apps.map((s) => (
+              <ServiceCard key={s.name} s={s} />
             ))}
           </div>
+          {dbs.length > 0 && (
+            <>
+              <div className="text-[11px] uppercase tracking-wider opacity-50 mt-6 mb-2">Data stores</div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {dbs.map((s) => (
+                  <ServiceCard key={s.name} s={s} />
+                ))}
+              </div>
+            </>
+          )}
+          <p className="mt-8 text-[12px] opacity-50">
+            {railway.projects.length} self-hosted projects · {railway.projects.reduce((n, p) => n + p.services.length, 0)} services
+          </p>
         </div>
       </div>
+    </div>
+  );
+}
+
+function ServiceCard({ s }: { s: Service }) {
+  return (
+    <div className="rounded-xl border border-white/10 bg-[#1c1a27] p-4 shadow-lg">
+      <div className="flex items-center gap-2 text-[15px] font-semibold">
+        {iconFor(s)} {s.name}
+      </div>
+      <div className="opacity-60 text-[12px] mt-1">{s.detail}</div>
     </div>
   );
 }
