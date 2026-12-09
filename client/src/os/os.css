@@ -17,6 +17,7 @@
   --os-muted: rgba(255, 255, 255, 0.62);
   --os-glass: rgba(32, 32, 36, 0.72);
   --os-glass-strong: rgba(36, 36, 40, 0.86);
+  --os-taskbar: rgba(28, 28, 30, 0.94);
   --os-stroke: rgba(255, 255, 255, 0.08);
   --os-hover: rgba(255, 255, 255, 0.07);
   --os-press: rgba(255, 255, 255, 0.04);
@@ -28,6 +29,7 @@
   --os-muted: rgba(0, 0, 0, 0.6);
   --os-glass: rgba(243, 243, 246, 0.74);
   --os-glass-strong: rgba(248, 248, 250, 0.9);
+  --os-taskbar: rgba(238, 238, 242, 0.9);
   --os-stroke: rgba(0, 0, 0, 0.08);
   --os-hover: rgba(0, 0, 0, 0.05);
   --os-press: rgba(0, 0, 0, 0.03);
@@ -212,7 +214,7 @@
   touch-action: none;
 }
 
-/* Taskbar */
+/* Taskbar: thin full-width bar, widget at left, centered Start + search + apps, tray at right */
 .os-taskbar {
   position: absolute;
   left: 0;
@@ -221,23 +223,59 @@
   height: var(--tb-h);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  background: var(--os-glass);
+  background: var(--os-taskbar);
   backdrop-filter: blur(30px) saturate(160%);
   -webkit-backdrop-filter: blur(30px) saturate(160%);
   border-top: 1px solid var(--os-stroke);
   z-index: 100000;
 }
+.os-tb-left {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 6px;
+  height: 100%;
+}
+.os-widget {
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 10px 0 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: left;
+}
+.os-widget:hover {
+  background: var(--os-hover);
+}
+.os-widget-icon {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: #3ddc97;
+  background: rgba(61, 220, 151, 0.14);
+}
+.os-widget-text {
+  flex-direction: column;
+  white-space: nowrap;
+}
+.os-widget-text > :last-child {
+  color: var(--os-muted);
+}
 .os-taskbar-center {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 0;
   height: 100%;
   overflow-x: auto;
   scrollbar-width: none;
-  padding: 0 6px;
-  flex: 1;
-  justify-content: center;
+  padding: 0 4px;
+  flex: 0 1 auto;
+  max-width: calc(100% - 120px);
 }
 .os-taskbar-center::-webkit-scrollbar {
   display: none;
@@ -249,13 +287,11 @@
   height: 40px;
   display: grid;
   place-items: center;
-  border-radius: 6px;
+  border-radius: 5px;
   transition: background 0.12s;
 }
 .os-tb-btn:hover,
-.os-tb-btn.is-pressed {
-  background: var(--os-hover);
-}
+.os-tb-btn.is-pressed,
 .os-tb-btn.is-active {
   background: var(--os-hover);
 }
@@ -267,7 +303,7 @@
 }
 .os-tb-dot {
   position: absolute;
-  bottom: 2px;
+  bottom: 1px;
   left: 50%;
   width: 6px;
   height: 3px;
@@ -280,12 +316,29 @@
   width: 16px;
   background: var(--os-accent);
 }
+.os-tb-badge {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  background: #e5484d;
+  box-shadow: 0 0 0 2px var(--os-taskbar);
+}
 .os-tb-search {
   align-items: center;
   gap: 8px;
-  height: 34px;
-  width: 200px;
-  padding: 0 14px;
+  height: 32px;
+  width: 210px;
+  padding: 0 4px 0 12px;
   margin: 0 4px;
   border-radius: 999px;
   background: var(--os-hover);
@@ -293,25 +346,51 @@
   font-size: 13px;
   color: var(--os-muted);
 }
+.os-tb-search:hover {
+  background: var(--os-press);
+}
+/* Small illustrated "highlight" at the end of the search box (original art, not an image). */
+.os-tb-search-art {
+  width: 46px;
+  height: 24px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background:
+    radial-gradient(circle at 30% 70%, #f6b94a 0 22%, transparent 23%),
+    radial-gradient(circle at 72% 35%, #7c8cff 0 26%, transparent 27%),
+    linear-gradient(135deg, #2b6fd6, #7c3aed 60%, #db2777);
+}
 .os-tray {
+  flex: 1 1 0;
+  min-width: 0;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 2px;
   padding-right: 6px;
   height: 100%;
-  flex: none;
 }
 .os-tray-btn {
-  height: 38px;
+  height: 40px;
   min-width: 32px;
   padding: 0 6px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
+  border-radius: 5px;
 }
 .os-tray-btn:hover {
   background: var(--os-hover);
+}
+.os-clock {
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0 8px;
+  font-size: 11.5px;
+  line-height: 1.3;
+  white-space: nowrap;
 }
 
 /* Start menu */
@@ -533,8 +612,16 @@
   .os-caption .max-btn {
     display: none;
   }
+  .os-tb-left {
+    flex: none;
+    padding-left: 0;
+  }
   .os-taskbar-center {
-    justify-content: flex-start;
+    flex: 1 1 auto;
+    max-width: none;
+  }
+  .os-tray {
+    flex: none;
   }
   .os-start {
     bottom: calc(var(--tb-h) + 8px);

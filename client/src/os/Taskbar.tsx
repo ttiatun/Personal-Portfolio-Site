@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Search, Wifi, Volume2, BatteryFull, ChevronUp, Moon, Sun } from "lucide-react";
+import { Search, Wifi, Volume2, ChevronUp, Moon, Sun, Cloud, Network, Sparkles, BriefcaseBusiness } from "lucide-react";
 import { APPS, AppIcon } from "./apps";
 import { StartMark } from "./icons";
 import { useOS } from "./store";
+import { profile, projects } from "./data/portfolio";
 
 function Clock() {
   const [now, setNow] = useState(() => new Date());
@@ -11,23 +12,47 @@ function Clock() {
     return () => clearInterval(t);
   }, []);
   return (
-    <div className="text-right leading-tight text-[11.5px] px-2 tabular-nums">
+    <div className="os-tray-btn os-clock tabular-nums" aria-label="Clock">
       <div>{now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</div>
       <div className="hidden sm:block">{now.toLocaleDateString([], { month: "numeric", day: "numeric", year: "numeric" })}</div>
     </div>
   );
 }
 
+// Small count badges on taskbar icons, like unread counts. Only real numbers from the portfolio data.
+const BADGES: Partial<Record<string, number>> = {
+  projects: projects.filter((p) => p.status === "live").length,
+};
+
 export default function Taskbar() {
   const os = useOS();
   const pinned = APPS.filter((a) => a.pinned);
   const extra = APPS.filter((a) => !a.pinned && os.windows.some((w) => w.appId === a.id));
   const items = [...pinned, ...extra];
-  const activeApp = os.windows.find((w) => w.id === os.activeId)?.appId;
+  const activeWin = os.windows.find((w) => w.id === os.activeId);
+  const activeApp = activeWin && !activeWin.minimized ? activeWin.appId : undefined;
 
   return (
     <nav className="os-taskbar" aria-label="Taskbar">
-      <div className="hidden md:block w-[180px]" />
+      <div className="os-tb-left">
+        <button
+          className="os-widget hidden md:flex"
+          title="About me"
+          onClick={(e) => {
+            e.stopPropagation();
+            os.open("about");
+          }}
+        >
+          <span className="os-widget-icon">
+            <BriefcaseBusiness size={18} />
+          </span>
+          <span className="os-widget-text hidden xl:flex">
+            <span>Open to work</span>
+            <span>{profile.openTo[0]}</span>
+          </span>
+        </button>
+      </div>
+
       <div className="os-taskbar-center">
         <button
           className={`os-tb-btn ${os.startOpen ? "is-pressed" : ""}`}
@@ -48,25 +73,31 @@ export default function Taskbar() {
           }}
         >
           <Search size={15} />
-          <span>Search</span>
+          <span className="flex-1 text-left">Search</span>
+          <span className="os-tb-search-art" aria-hidden>
+            <Sparkles size={11} />
+          </span>
         </button>
         {items.map((app) => {
           const open = os.windows.some((w) => w.appId === app.id);
-          const active = activeApp === app.id && !os.windows.find((w) => w.id === os.activeId)?.minimized;
+          const active = activeApp === app.id;
+          const badge = BADGES[app.id];
           return (
             <button
               key={app.id}
               className={`os-tb-btn ${active ? "is-active" : ""}`}
               title={app.name}
-              aria-label={app.name}
+              aria-label={badge ? `${app.name} (${badge})` : app.name}
               onClick={() => os.taskbarClick(app.id)}
             >
-              <AppIcon app={app} size={26} radius={7} />
+              <AppIcon app={app} size={24} radius={6} />
+              {badge ? <span className="os-tb-badge">{badge}</span> : null}
               {open && <span className={`os-tb-dot ${active ? "wide" : ""}`} />}
             </button>
           );
         })}
       </div>
+
       <div className="os-tray">
         <button className="os-tray-btn hidden sm:flex" aria-label="Show hidden icons">
           <ChevronUp size={15} />
@@ -79,10 +110,11 @@ export default function Taskbar() {
         >
           {os.theme === "dark" ? <Moon size={15} /> : <Sun size={15} />}
         </button>
-        <div className="os-tray-btn hidden sm:flex gap-2" aria-hidden>
+        <div className="os-tray-btn hidden sm:flex gap-[10px]" aria-hidden>
+          <Cloud size={15} />
+          <Network size={15} />
           <Wifi size={15} />
           <Volume2 size={15} />
-          <BatteryFull size={15} />
         </div>
         <Clock />
       </div>
