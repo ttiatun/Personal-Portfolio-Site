@@ -2,9 +2,15 @@ import { useMemo, useState } from "react";
 import { Search, Power, FileText, Sparkles } from "lucide-react";
 import { APPS, AppIcon } from "./apps";
 import { useOS } from "./store";
-import { profile, projects, resume } from "./data/portfolio";
+import { profile, projects, resume, linkedin } from "./data/portfolio";
 
-const SKILLS = Object.entries(resume.skills).flatMap(([group, list]) => list.map((name) => ({ name, group })));
+const RESUME_SKILLS = Object.entries(resume.skills).flatMap(([group, list]) => list.map((name) => ({ name, group })));
+const SKILLS = [
+  ...RESUME_SKILLS,
+  ...linkedin.skills
+    .filter((n) => !RESUME_SKILLS.some((k) => k.name.toLowerCase() === n.toLowerCase()))
+    .map((name) => ({ name, group: "LinkedIn" })),
+];
 
 export default function StartMenu() {
   const os = useOS();
