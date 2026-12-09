@@ -6,7 +6,7 @@ import { DemoBadge } from "./ui";
 
 export default function VercelApp() {
   const os = useOS();
-  const list = projects.filter((p) => p.framework && p.status !== "planned");
+  const list = projects.filter((p) => p.framework && p.status !== "soon");
   return (
     <div className="app-scroll bg-black text-[#ededed] text-[13px]">
       <header className="flex items-center gap-3 px-5 h-14 border-b border-white/10">

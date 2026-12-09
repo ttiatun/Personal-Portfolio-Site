@@ -4,6 +4,8 @@ import { APPS, AppIcon } from "./apps";
 import { useOS } from "./store";
 import { profile, projects, resume, linkedin } from "./data/portfolio";
 
+// Favorites first, then other live work.
+const RECOMMENDED = [...projects.filter((p) => p.favorite), ...projects.filter((p) => !p.favorite && p.status !== "soon")].slice(0, 4);
 const RESUME_SKILLS = Object.entries(resume.skills).flatMap(([group, list]) => list.map((name) => ({ name, group })));
 const SKILLS = [
   ...RESUME_SKILLS,
@@ -107,7 +109,7 @@ export default function StartMenu() {
           </div>
           <div className="os-start-label mt-6">Recommended</div>
           <div className="grid sm:grid-cols-2 gap-1 mt-2">
-            {projects.slice(0, 4).map((p) => (
+            {RECOMMENDED.map((p) => (
               <button key={p.id} className="os-start-row" onClick={() => openProject(p.id)}>
                 <span className="os-appicon" style={{ width: 32, height: 32, borderRadius: 8, background: "linear-gradient(135deg,#f59e0b,#f97316)" }}>
                   <FileText size={16} />

@@ -10,7 +10,7 @@ import {
   SiLinkedin,
   SiGoogleanalytics,
 } from "react-icons/si";
-import { FileUser, Palette, Globe, FolderOpen, Settings2 } from "lucide-react";
+import { FolderIcon, ResumeIcon, GlobeIcon, GearIcon, PaletteIcon, NeonGlyph, AhrefsGlyph } from "./icons";
 
 import AboutApp from "./apps/AboutApp";
 import VercelApp from "./apps/VercelApp";
@@ -55,7 +55,7 @@ export interface AppProps {
 export interface AppDef {
   id: AppId;
   name: string;
-  /** Tile background behind the glyph. */
+  /** Tile background behind the glyph; "none" for full-colour icons drawn without a tile. */
   tile: string;
   glyph: ReactNode;
   component: ComponentType<AppProps>;
@@ -68,34 +68,24 @@ export interface AppDef {
   description: string;
 }
 
-/* Small original marks for tools without a bundled icon. */
-const NeonGlyph = () => (
-  <svg viewBox="0 0 24 24" width="62%" height="62%" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round">
-    <path d="M5 19V5h14v9.5a2.5 2.5 0 0 1-4.3 1.7L9 10v9z" />
-  </svg>
-);
-const AhrefsGlyph = () => (
-  <span style={{ fontWeight: 800, fontSize: "0.95em", letterSpacing: "-0.04em", fontFamily: "Inter, system-ui" }}>ah</span>
-);
-
 export const APPS: AppDef[] = [
   {
     id: "about",
     name: "Resume",
-    tile: "linear-gradient(135deg,#3b82f6,#6366f1)",
-    glyph: <FileUser size="58%" strokeWidth={1.8} />,
+    tile: "none",
+    glyph: <ResumeIcon size="100%" />,
     component: AboutApp,
     size: { w: 860, h: 640 },
     chrome: "light",
     pinned: true,
     desktop: true,
-    description: "About me, skills and experience",
+    description: "Resume: experience, skills and certifications",
   },
   {
     id: "projects",
     name: "Projects",
-    tile: "linear-gradient(135deg,#f59e0b,#f97316)",
-    glyph: <FolderOpen size="58%" strokeWidth={1.8} />,
+    tile: "none",
+    glyph: <FolderIcon size="100%" />,
     component: ProjectsApp,
     size: { w: 820, h: 560 },
     chrome: "light",
@@ -222,8 +212,8 @@ export const APPS: AppDef[] = [
   {
     id: "design",
     name: "Design",
-    tile: "linear-gradient(135deg,#ec4899,#8b5cf6)",
-    glyph: <Palette size="56%" strokeWidth={1.8} />,
+    tile: "none",
+    glyph: <PaletteIcon size="100%" />,
     component: DesignApp,
     size: { w: 900, h: 600 },
     chrome: "dark",
@@ -246,8 +236,8 @@ export const APPS: AppDef[] = [
   {
     id: "browser",
     name: "Browser",
-    tile: "linear-gradient(135deg,#06b6d4,#2563eb)",
-    glyph: <Globe size="56%" strokeWidth={1.8} />,
+    tile: "none",
+    glyph: <GlobeIcon size="100%" />,
     component: BrowserApp,
     size: { w: 1080, h: 700 },
     chrome: "light",
@@ -256,8 +246,8 @@ export const APPS: AppDef[] = [
   {
     id: "settings",
     name: "Settings",
-    tile: "linear-gradient(135deg,#64748b,#334155)",
-    glyph: <Settings2 size="56%" strokeWidth={1.8} />,
+    tile: "none",
+    glyph: <GearIcon size="100%" />,
     component: SettingsApp,
     size: { w: 720, h: 520 },
     chrome: "light",
@@ -268,14 +258,16 @@ export const APPS: AppDef[] = [
 export const APP_MAP = Object.fromEntries(APPS.map((a) => [a.id, a])) as Record<AppId, AppDef>;
 
 export function AppIcon({ app, size = 40, radius }: { app: AppDef; size?: number; radius?: number }) {
+  const bare = app.tile === "none";
   return (
     <span
       className="os-appicon"
       style={{
         width: size,
         height: size,
-        borderRadius: radius ?? Math.round(size * 0.24),
-        background: app.tile,
+        borderRadius: bare ? 0 : radius ?? Math.round(size * 0.24),
+        background: bare ? "transparent" : app.tile,
+        boxShadow: bare ? "none" : undefined,
         fontSize: size * 0.5,
         color: "#fff",
       }}

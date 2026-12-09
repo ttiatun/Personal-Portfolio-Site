@@ -558,6 +558,19 @@
 
 /* Print: output only the resume document, at full length. */
 @media print {
+  .avoid-break {
+    break-inside: avoid;
+  }
+  .resume-h2 {
+    break-after: avoid;
+  }
+  .resume-page {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    max-width: none !important;
+  }
   @page { margin: 12mm; }
   html, body { background: #fff !important; }
   .os-root > :not(.os-windows),
