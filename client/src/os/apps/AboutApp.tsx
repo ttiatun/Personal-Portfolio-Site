@@ -6,7 +6,7 @@ import { useOS } from "../store";
 export default function AboutApp() {
   const os = useOS();
   return (
-    <div className="app-scroll bg-[#f3f4f7]">
+    <div className="app-scroll resume-print bg-[#f3f4f7]">
       <div className="max-w-[780px] mx-auto my-6 bg-white text-[#1b1b1f] rounded-md shadow-sm border border-black/5 px-6 sm:px-10 py-8">
         <div className="flex flex-col sm:flex-row sm:items-center gap-5">
           <div className="w-20 h-20 rounded-full overflow-hidden grid place-items-center text-3xl font-semibold text-white bg-gradient-to-br from-blue-500 to-violet-500 flex-none">
@@ -23,7 +23,7 @@ export default function AboutApp() {
               <a className="flex items-center gap-1 hover:text-blue-600" href={profile.website} target="_blank" rel="noreferrer"><Globe size={13} />tiatun.com</a>
             </div>
           </div>
-          <div className="flex sm:flex-col gap-2">
+          <div className="flex sm:flex-col gap-2 no-print">
             {profile.resumePdf ? (
               <a className="os-btn-primary inline-flex items-center gap-2" href={profile.resumePdf} download>
                 <Download size={14} /> PDF

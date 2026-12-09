@@ -555,3 +555,27 @@
 .os-root h4 {
   font-family: inherit;
 }
+
+/* Print: output only the resume document, at full length. */
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #fff !important; }
+  .os-root > :not(.os-windows),
+  .os-window:not(:has(.resume-print)),
+  .os-titlebar,
+  .resume-print .no-print { display: none !important; }
+  .os-root, .os-windows, .os-window, .os-window-body, .resume-print {
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    backdrop-filter: none !important;
+  }
+  .resume-print > div { margin: 0 !important; box-shadow: none !important; border: 0 !important; max-width: none !important; }
+}
