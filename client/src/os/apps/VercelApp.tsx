@@ -6,7 +6,8 @@ import { DemoBadge } from "./ui";
 
 export default function VercelApp() {
   const os = useOS();
-  const list = projects.filter((p) => p.framework && p.status !== "soon");
+  // Every project deployed on Vercel; ones not yet launched are labeled instead of hidden.
+  const list = projects.filter((p) => p.framework);
   return (
     <div className="app-scroll bg-black text-[#ededed] text-[13px]">
       <header className="flex items-center gap-3 px-5 h-14 border-b border-white/10">
@@ -52,20 +53,21 @@ export default function VercelApp() {
                 )}
                 <div className="mt-3 text-[12.5px] opacity-80">{p.tagline}</div>
                 <div className="flex items-center gap-2 mt-2 text-[12px] opacity-60">
-                  <span>{p.lastDeploy ?? "—"} on</span>
+                  {p.lastDeploy && <span>{p.lastDeploy} on</span>}
                   <GitBranch size={12} />
                   <span>{p.branch ?? "main"}</span>
                 </div>
                 <div className="flex items-center justify-between mt-4">
                   <span className="flex items-center gap-1.5 text-[12px]">
-                    <span className="w-2 h-2 rounded-full bg-[#50e3c2]" /> Ready · {p.framework}
+                    <span className={`w-2 h-2 rounded-full ${p.status === "live" ? "bg-[#50e3c2]" : p.status === "building" ? "bg-[#f5a623]" : "bg-white/40"}`} />{" "}
+                    {p.status === "live" ? "Ready" : p.status === "building" ? "Building" : "Coming soon"} · {p.framework}
                   </span>
                   <button
                     disabled={!p.url}
                     onClick={() => p.url && os.open("browser", { url: p.url }, p.name)}
                     className="h-8 px-3 rounded-md bg-white text-black text-[12.5px] font-medium disabled:opacity-30"
                   >
-                    {p.url ? "Visit" : "URL soon"}
+                    {p.url ? "Visit" : p.status === "soon" ? "Coming soon" : "URL soon"}
                   </button>
                 </div>
               </div>
