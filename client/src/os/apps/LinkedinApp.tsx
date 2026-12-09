@@ -1,5 +1,5 @@
 import { SiLinkedin } from "react-icons/si";
-import { Briefcase, ExternalLink, Search, Home, Users, MessageSquare, Bell } from "lucide-react";
+import { Briefcase, ExternalLink, Search, Home, Users, MessageSquare, Bell, GraduationCap } from "lucide-react";
 import { linkedin, profile } from "../data/portfolio";
 
 export default function LinkedinApp() {
@@ -44,6 +44,18 @@ export default function LinkedinApp() {
                 <div className="text-[13px]">{e.org}</div>
                 <div className="text-[13px] opacity-60">{e.period}</div>
                 <p className="text-[13.5px] mt-1">{e.detail}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+        <section className="bg-white rounded-lg border border-black/10 p-6">
+          <h2 className="text-[18px] font-semibold" style={{ fontFamily: "inherit" }}>Education</h2>
+          {profile.education.map((ed) => (
+            <div key={ed.school} className="flex gap-3 mt-4">
+              <div className="w-12 h-12 rounded bg-[#eef3f8] grid place-items-center flex-none"><GraduationCap size={20} className="opacity-60" /></div>
+              <div>
+                <div className="font-semibold">{ed.school}</div>
+                {ed.detail && <div className="text-[13px] opacity-70">{ed.detail}</div>}
               </div>
             </div>
           ))}
