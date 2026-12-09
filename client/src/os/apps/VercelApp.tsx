@@ -34,9 +34,9 @@ export default function VercelApp() {
         </div>
         <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
           {list.map((p) => {
-            const host = p.url ? p.url.replace(/^https?:\/\//, "") : "No public URL yet";
-            // A project with a public URL is deployed, even if the product itself is still being built.
-            const deploy = p.url ? "ready" : p.status === "building" ? "building" : "soon";
+            const host = p.url ? p.url.replace(/^https?:\/\//, "") : p.status === "live" ? "Private deployment" : "No public URL yet";
+            // Live projects and anything with a public URL are deployed, even if the product is still being built.
+            const deploy = p.url || p.status === "live" ? "ready" : p.status === "building" ? "building" : "soon";
             return (
               <div key={p.id} className="rounded-lg border border-white/12 bg-[#0a0a0a] p-4 hover:border-white/30 transition-colors">
                 <div className="flex items-start gap-3">
