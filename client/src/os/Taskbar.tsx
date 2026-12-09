@@ -1,23 +1,8 @@
 import { useEffect, useState } from "react";
 import { Search, Wifi, Volume2, BatteryFull, ChevronUp, Moon, Sun } from "lucide-react";
 import { APPS, AppIcon } from "./apps";
+import { StartMark } from "./icons";
 import { useOS } from "./store";
-
-/** Original start-button mark: four rounded petals (not a vendor logo). */
-export function StartMark({ size = 22 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden>
-      <defs>
-        <linearGradient id="sm" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#7dd3fc" />
-          <stop offset="1" stopColor="#6366f1" />
-        </linearGradient>
-      </defs>
-      <circle cx="12" cy="12" r="4" fill="url(#sm)" />
-      <path d="M12 2.5a4.5 4.5 0 0 1 0 7M21.5 12a4.5 4.5 0 0 1-7 0M12 21.5a4.5 4.5 0 0 1 0-7M2.5 12a4.5 4.5 0 0 1 7 0" stroke="url(#sm)" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-    </svg>
-  );
-}
 
 function Clock() {
   const [now, setNow] = useState(() => new Date());
