@@ -160,7 +160,10 @@ export function OSProvider({ children, initialWallpaper }: { children: ReactNode
     localStorage.setItem("os-theme", state.theme);
   }, [state.theme]);
   useEffect(() => {
-    localStorage.setItem("os-wallpaper", state.wallpaper);
+    // Only remember a wallpaper the visitor picked, so a later change to the
+    // default in portfolio.ts still reaches returning visitors.
+    if (state.wallpaper && state.wallpaper !== initialWallpaper) localStorage.setItem("os-wallpaper", state.wallpaper);
+    else localStorage.removeItem("os-wallpaper");
   }, [state.wallpaper]);
 
   const vp = () => ({ vw: window.innerWidth, vh: window.innerHeight });

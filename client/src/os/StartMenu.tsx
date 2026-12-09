@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react";
-import { Search, Power, FileText } from "lucide-react";
+import { Search, Power, FileText, Sparkles } from "lucide-react";
 import { APPS, AppIcon } from "./apps";
 import { useOS } from "./store";
-import { profile, projects } from "./data/portfolio";
+import { profile, projects, resume } from "./data/portfolio";
+
+const SKILLS = Object.entries(resume.skills).flatMap(([group, list]) => list.map((name) => ({ name, group })));
 
 export default function StartMenu() {
   const os = useOS();
@@ -13,7 +15,8 @@ export default function StartMenu() {
     if (!s) return null;
     const apps = APPS.filter((a) => (a.name + " " + a.description).toLowerCase().includes(s));
     const projs = projects.filter((p) => (p.name + " " + p.tagline + " " + p.stack.join(" ")).toLowerCase().includes(s));
-    return { apps, projs };
+    const skills = SKILLS.filter((k) => k.name.toLowerCase().includes(s)).slice(0, 6);
+    return { apps, projs, skills };
   }, [q]);
 
   if (!os.startOpen) return null;
@@ -37,6 +40,7 @@ export default function StartMenu() {
             if (e.key === "Enter" && results) {
               if (results.apps[0]) os.open(results.apps[0].id);
               else if (results.projs[0]) openProject(results.projs[0].id);
+              else if (results.skills[0]) os.open("about");
             }
             if (e.key === "Escape") os.setStart(false);
           }}
@@ -47,7 +51,7 @@ export default function StartMenu() {
       {results ? (
         <div className="px-6 py-4 flex-1 overflow-auto">
           <div className="os-start-label">Best match</div>
-          {results.apps.length === 0 && results.projs.length === 0 && <p className="text-sm opacity-70 mt-2">No results for “{q}”.</p>}
+          {results.apps.length === 0 && results.projs.length === 0 && results.skills.length === 0 && <p className="text-sm opacity-70 mt-2">No results for “{q}”.</p>}
           <div className="flex flex-col gap-1 mt-2">
             {results.apps.map((a) => (
               <button key={a.id} className="os-start-row" onClick={() => os.open(a.id)}>
@@ -66,6 +70,17 @@ export default function StartMenu() {
                 <span className="text-left">
                   <span className="block text-[13px]">{p.name}</span>
                   <span className="block text-[11px] opacity-60">Project · {p.tagline}</span>
+                </span>
+              </button>
+            ))}
+            {results.skills.map((k) => (
+              <button key={k.group + k.name} className="os-start-row" onClick={() => os.open("about")}>
+                <span className="os-appicon" style={{ width: 30, height: 30, borderRadius: 7, background: "linear-gradient(135deg,#6366f1,#8b5cf6)" }}>
+                  <Sparkles size={16} />
+                </span>
+                <span className="text-left">
+                  <span className="block text-[13px]">{k.name}</span>
+                  <span className="block text-[11px] opacity-60">Skill · {k.group} · see resume</span>
                 </span>
               </button>
             ))}

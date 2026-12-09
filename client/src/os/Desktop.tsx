@@ -123,11 +123,17 @@ function Shell() {
       if (e.key === "Meta" && metaAlone && !typing(e)) os.setStart();
       if (e.key === "Meta") metaAlone = false;
     };
+    // Cmd+click (open in new tab) or Cmd+scroll is a chord too.
+    const onPointer = () => { metaAlone = false; };
     window.addEventListener("keydown", onDown);
     window.addEventListener("keyup", onUp);
+    window.addEventListener("pointerdown", onPointer, true);
+    window.addEventListener("wheel", onPointer, true);
     return () => {
       window.removeEventListener("keydown", onDown);
       window.removeEventListener("keyup", onUp);
+      window.removeEventListener("pointerdown", onPointer, true);
+      window.removeEventListener("wheel", onPointer, true);
     };
   }, [os]);
 

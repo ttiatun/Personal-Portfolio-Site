@@ -92,7 +92,22 @@ export default function ProjectsApp({ args }: AppProps) {
           </div>
         </aside>
       </div>
-      <div className="h-6 px-3 flex items-center text-[11.5px] opacity-60 border-t border-black/5">{projects.length} items · 1 selected</div>
+      {/* Below md the details pane is hidden, so give touch users a one-tap way to open the selected project. */}
+      <div className="md:hidden flex items-center gap-2 px-3 py-2 border-t border-black/5 bg-white">
+        <span className="w-2 h-2 rounded-full flex-none" style={{ background: statusColor[p.status] }} />
+        <div className="min-w-0 flex-1">
+          <div className="font-semibold truncate">{p.name}</div>
+          <div className="text-[12px] opacity-60 truncate">{p.tagline}</div>
+        </div>
+        {p.url ? (
+          <button className="os-btn-primary inline-flex items-center gap-1.5 flex-none" onClick={() => os.open("browser", { url: p.url! }, p.name)}>
+            Open <ExternalLink size={13} />
+          </button>
+        ) : (
+          <span className="text-[12px] opacity-60 flex-none">Coming soon</span>
+        )}
+      </div>
+      <div className="h-6 px-3 hidden md:flex items-center text-[11.5px] opacity-60 border-t border-black/5">{projects.length} items · 1 selected</div>
     </div>
   );
 }
