@@ -137,7 +137,8 @@ export const projects: Project[] = [
 /* ───────────── per-app demo data ───────────── */
 
 export const aws = {
-  // Real account snapshot (read-only). Account ID, IPs, keys and billing intentionally left out.
+  // Real account snapshot (read-only). Account ID, IPs, keys, billing and real
+  // S3 bucket names are intentionally left out (bucket names are shown as aliases).
   region: "us-east-1",
   instances: [
     {
@@ -153,9 +154,9 @@ export const aws = {
   ],
   services: ["EC2", "S3", "SES"],
   buckets: [
-    { name: "govbidlab-logos", use: "Organizer and agency logos for GovConferences" },
-    { name: "notionexperts-uploads", use: "User uploads for NotionExperts" },
-    { name: "ltdstorage1", use: "General file storage" },
+    { name: "govcon-logos-****", use: "Organizer and agency logos for GovConferences" },
+    { name: "app-uploads-****", use: "User uploads for NotionExperts" },
+    { name: "file-storage-****", use: "General file storage" },
   ],
   ses: "Transactional email (sign-ups, claims, notifications)",
 };
