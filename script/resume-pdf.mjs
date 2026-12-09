@@ -1,13 +1,15 @@
 // Renders the Resume window to client/public/Tiatun-Resume.pdf.
-// Usage: npm run build && npx vite preview --port 4173 &  then  npm run resume:pdf
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
-const { chromium } = require("playwright");
+// Usage (first time only: npx playwright install chromium; or set CHROMIUM_PATH):
+//   npm run build && npx vite preview --port 4173 &  then  npm run resume:pdf [baseUrl]
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
 
 const base = process.argv[2] || "http://localhost:4173";
-const out = new URL("../client/public/Tiatun-Resume.pdf", import.meta.url).pathname;
+const out = fileURLToPath(new URL("../client/public/Tiatun-Resume.pdf", import.meta.url));
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(
+  process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {},
+);
 const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
 await page.addInitScript(() => sessionStorage.setItem("os-booted", "1"));
 await page.goto(base, { waitUntil: "networkidle" });
