@@ -44,12 +44,12 @@
   background-size: cover;
   background-position: center;
 }
-/* Default wallpaper: original "bloom" art drawn by script/bloom-wallpaper.mjs. */
+/* Default wallpaper: the light and dark bloom images Tiatun supplied. */
 .os-wallpaper-default.dark {
-  background: #050a1c url("/wallpapers/bloom-dark.jpg") center / cover no-repeat;
+  background: #0a1222 url("/wallpapers/bloom-dark.jpg") center / cover no-repeat;
 }
 .os-wallpaper-default.light {
-  background: #e3ebfa url("/wallpapers/bloom-light.jpg") center / cover no-repeat;
+  background: #b4cbe2 url("/wallpapers/bloom-light.jpg") center / cover no-repeat;
 }
 
 /* Desktop icons */
